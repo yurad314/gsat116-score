@@ -2,138 +2,188 @@
 <html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>116 學測分數查詢・兩岸落點模擬器｜台灣 66 校 × 大陸 60 所 985/211</title>
   <meta name="description" content="以學校為核心的 116 學測分數查詢與兩岸落點模擬器，完整涵蓋台灣 66 所大學（2,035 個 116 正式簡章校系）與大陸 60 所 985/211 高校（153 個招生大類），支援估分區間、精準對齊五標滑桿與提分槓桿分析。">
+  <meta name="theme-color" content="#08090B" id="metaThemeColor">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAmzSURBVHhe5dtXVBRZGgfwepxHH+cNERGJDYPQ6LhDI4Yxi0qOgyCMZARFgpQKiLuuAVARlCgy6io6BhQaECUHm6SiJDEMIiKze2aHPWcf/rtVJT3VVdXSgXlo+n/O99S3Dn1/XfXde/vQBKFmREGt1qKQdokoqCNAFNJJMiUjbaj6kapupsJ6/6iIp6QtXc+ZiqLqxecaIG1jBki7mCGm9o6wapS0i6fqDVP735FieY2R4gNUjTOVOB4gTpqQrEgct+a+Z61i4F/3lWVgc4BlUEu5KKh1WhTcBlFwO0S722G9uwPWIZ2wDnkC61AZbEK7YPNjF2z2dMNmTw++CetlKrwP30Q8hW3EM9hGPodtZD9so/qxLOoFlkW/xLLoASyLGYRdzBDsYodht3eELvu4V7CPG4V9/GvY73sD+31vYb//HcT7f4E4gaoxiA+8h/jAOMSJH+CQOAGHpAk4JH+EQ9JkhUPKZKhj6tQC7pxUjpV/Q6hVYOOYVWATrHY1wyqoBaKgVugMQvIkVVMOKR+jHVNHvuLOT2lE/nULLAIeNVv90AC6AhuhywjLUz7BIfnTc3Hq1ELuXHkR+dcttPCrH7H0fwTLgMcMwLxBmJwSp05JuHOWh/7kfWtHLP0ewtK/HvMVYXnqxFLu3OlmZ+5b02zpWwtLvzrMZ4TlyZMjvOZo7l0VbeFTAwvfGugHwqeTCp++hVfVmIWPFPqC4JD8adoudfxrGsDUqzLU3LsKFt7V0C+EyaPM7e9ZWWnu9QD6hiBOnnxOiPwrFph7VE6be96HPiIQS93uOZh5VIIG0EMEwtTt7jYzj3vQVwRiqdvtaDP3u9AGQRzShKLKt6jp/Iis66MqI6yI6kZx1QfUyn5Fzq0xlRC+2zeA2AvvUFo7hbqe3+gqrfsVewvGNUIgTF1vk2Zud6EpgntqJ0bf/46ZUAiq3Ame6c8xOv4f+XUUwmx3QkzeW/l4oWhyJ9AApm53oC7CqogGFN57zX0PDMAXHgfnuC4UPRjjXsYAfOFxiMl7w72EF00eB8LU9RZp6nob6iAknHvK/dvySDs+AwggJF4Y5A6Xp4YCUNITvI8NcYfjzJ0J+B4fhe/fR5Fy6T1kw9Ma9QTCdAcF8DPUQUgv6ue+H3koAGWNMaNshDtcnhrZlNLGWNv1T4WxLmlDc9YYCZMdFaTpzltQB2EGoPDuKJwiHiu8OWnHhNLVIePSMD2m6P4vcI6TKVxHAwisDtvIFwrjYvJe8xqjNgg0wNKdN6EOgiSsHva7auU9gR0GQHiJXBXTAYc9bfKewE7NEwqAv0QevaLY+KieQCHcbJpCbfe/UFIzCZ/jrzRGYAB23IS6COyewA4NoOI+gZ2aJ58E9wkVjZPyMdSjUCKdULhuJhSEJgiEict1cumOCmiDwI604wNvn6AMgR0KgLtPoBCo1UHVxOS/VRuBAdh+A9ogsEMDCGyWhBDYoQEENkvU6sCObPA3BJ8ahvexQVQ0fVJ8beh3tXsCYeJyjTTZfh3aILAjbf/A2ywpQ2CHAeDvGKnmyM6aA88UlkjZ4L8VXle3MRImW6+RJi7/gDYI7NAAAjtGIQR2aACBHWNFw0eFcbMtkequDoTJ1iukybZr0AaBHWn7uNJtMxeBnZrOScFt89HLowrjvo3qUUDgAai5RBLGNMBVaIPADg3whbMDG4EdGkDg7LAlpVdhXHHVuHyJ3EYqbsioniB0gPoSAg2wZOsVaIPADgUgdHYQQmCHBhA4O1AI1OPBDnWIElodqMbIPUDNhkAYby6nAbRBYEfa9p63T1CGwM6XTpHLwzsxOj6tMJ6b6NxXvAOUKggMwJafaABNEdihAQQ2S0II7Mx2iqQQhE6R1N0QfHKQd4BSFYEw3lxGLtlcDm0QXBMa4HqAqkZsiHnE2ycoQ3A/2El/n+Ce+gSbEjp4+wQuwkxj9Ex/Rn+fsHpfL+/soC4CYbyxjDTefBnaInAbo6oI3MaoKgJ3x6gpAmG8sZQ03lQGfUX4DHAJ+opAGG0sJo03lmI+IMSnZ+NszgEcOf5XlREIo/XF5OKNJdB1hJLcSPy3brG8pJe8VEJgADaUQJcRVoY9VJj8TLkn3JwVgTBaX0gu3lAMXUbwSqniTZ4qn6Srs/YEBmB9EXQRwTq4BX5Hn+JY+SsMP9ihMPnBW9/Bfk/rrI2RMFp3kTRaXwhdQ1gX34HE/AFkXh5BZvkrHCnshrTMHy0/bYG01BPOkVKVVgcG4PsC6AqCbVAjQo73IbNsCJmXh+lvmv0y+mC9u5XXGFVZIhmAdRehCwjrYluRWvCSmXzZEOLO9mNleCuvJ6iDQBityWcA/iSEFYGVkIRUwcL9tsYIdrvqEXmqF5mlA8i8NIj0kkF4kDJeT9AEgQFYe4EBmEMEe7/bCMtsQfrFHqQX9ODIhR7sOtKMteE1aiFs2deCQwX9yCx9SQNEnurD8tAGXk/QFIEwXHOeNFqbj7lCELnfgF9KPdIudiH9YjcNcDi/m0ZIL+ilKyW3GwGHmrEyqFopgjioFhEnunC05AVdFMLW/S28nqAtAmHofJ5ctCYP2iKYulzF9r3VOHiuA2n5MqRd6ELsiTZIgith7noT30dIEZzWJEdIL+hDemEfEs92wyOpEQ67quUIbklNSCt8hoySfhwt6UfEiW4sC3zI6wlzgcAArM6DNghrQ+8gKbsNaflP6Eo+044N4Q8Ee4KV58/YGluHqOPtcoSMwqd0xWXJEHtKhozi53QdzO/DmqhHvJ4wlwiEofM5ctHq89AE4S8BNxCV+RhH8jqQlteJQ7mdcI2X0ncDtycIrQ52fvfgEl+P/TkyOUJGEVXPEJTRDhu/Kl5PmGsEBsA5F+ogWO8sR/ChWhw53/65OuCbWAPRzqu8njAbwswSKf7hAfxSmxH+tw6sDq/j9YQ/C4FY5JSTsMj5HFRBWLKxCJ7xlSDPtuBwbhsOn29DeEY9xN7XeD1BEwR1Voe5QiAMVmV7LFp1FqogbAitwOFcavKtiDv+GI4B1wV7gi4hEAaO2RLDVWegCoLIpQQhh6TYFHZLsCfoIgJh4JjztaHTGaiKINQTdBmB/l9hQ6ecZv1EaB5jAByzSUOnHOgfQlMh83sB6jGQZE3rG4LIv+GP3xgulGSdNJRkQ48QKuSTn7kLFkpOj+kJwrSFf6PAD6ccTzsslJyenu8I5v6PPLhzl8fA8ZTHvEbwrSO5c+bFwPGkZKEka2peIfhIp819pMo/eW6YnpBVPh8QzL2rKyw86/jPvCoxcDxpbSjJLjR0yh7TJQQzj/tTZl73y829q5X/VPb/+R+qAyKNWBJoDgAAAABJRU5ErkJggg==">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="116落點">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="116 學測落點模擬器">
+  <meta property="og:title" content="116 學測分數查詢・兩岸落點模擬器">
+  <meta property="og:description" content="輸入學測級分，一鍵看台灣 66 校 × 大陸 60 所 985/211 能上哪些校系。">
+  <meta property="og:url" content="https://yurad314.github.io/gsat116-score/">
+  <meta property="og:image" content="https://yurad314.github.io/gsat116-score/share-300.png">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="name" content="116 學測分數查詢・兩岸落點模擬器">
+  <meta itemprop="image" content="https://yurad314.github.io/gsat116-score/share-300.png">
   <style>
 :root {
   color-scheme: light;
-  --bg: #F6F7F9;
+  --topbar-h: 54px;
+
+  /* Vercel-inspired Light Surfaces */
+  --bg: #FAFAFA;
   --surface: #FFFFFF;
-  --surface-subtle: #F8FAFC;
-  --surface-hover: #F1F5F9;
-  --border: #E5E7EB;
-  --border-strong: #CBD5E1;
+  --surface-subtle: #F4F4F5;
+  --surface-elevated: #FFFFFF;
+  --surface-hover: #ECECEF;
 
-  --ink: #0F172A;
-  --ink-secondary: #475569;
-  --ink-muted: #64748B;
+  --border: #EAEAEA;
+  --border-hover: #D4D4D8;
+  --border-strong: #C4C4CC;
+  --inner-highlight: none;
 
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
-  --accent-soft: #EFF6FF;
-  --accent-border: #BFDBFE;
-  --accent-ink: #1D4ED8;
+  --ink: #111111;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
 
-  --pass: #059669;
+  /* Linear Indigo-Blue Accent */
+  --accent: #5E6AD2;
+  --accent-hover: #4F5BC4;
+  --accent-solid: #5E6AD2;
+  --accent-solid-hover: #4F5BC4;
+  --accent-soft: rgba(94, 106, 210, 0.09);
+  --accent-border: rgba(94, 106, 210, 0.26);
+  --accent-ink: #4651B8;
+
+  /* Semantic Status Colors (crisp, balanced) */
+  --pass: #129463;
   --pass-soft: #ECFDF5;
-  --pass-border: #A7F3D0;
-  --pass-ink: #065F46;
+  --pass-border: #BBF0D8;
+  --pass-ink: #0B6B46;
 
-  --range: #2563EB;
-  --range-soft: #EFF6FF;
-  --range-border: #BFDBFE;
-  --range-ink: #1D4ED8;
+  --range: #2E6BE6;
+  --range-soft: #EFF5FF;
+  --range-border: #C7DCFE;
+  --range-ink: #1E4EB8;
 
-  --edge: #D97706;
+  --edge: #C77B14;
   --edge-soft: #FFFBEB;
-  --edge-border: #FDE68A;
-  --edge-ink: #92400E;
+  --edge-border: #F8DF98;
+  --edge-ink: #8F5408;
 
-  --locked: #E11D48;
-  --locked-soft: #FFF1F2;
-  --locked-border: #FECDD3;
-  --locked-ink: #9F1239;
+  --locked: #D13957;
+  --locked-soft: #FFF1F3;
+  --locked-border: #FAC8D2;
+  --locked-ink: #9E1F3A;
 
-  --missing: #94A3B8;
-  --missing-soft: #F1F5F9;
-  --missing-border: #CBD5E1;
-  --missing-ink: #64748B;
+  --missing: #8C8C98;
+  --missing-soft: #F4F4F5;
+  --missing-border: #E2E2E6;
+  --missing-ink: #666670;
 
-  --change-bg: #FFF7ED;
-  --change-border: #FDBA74;
-  --change-ink: #C2410C;
+  --change-bg: #FFF6ED;
+  --change-border: #F9CFA8;
+  --change-ink: #B84A14;
 
-  --star-active: #F59E0B;
+  --special-bg: #F4F4F5;
+  --special-border: #D4D4D8;
+  --special-ink: #52525B;
 
-  --tw-bg: #F1F5F9;
-  --tw-ink: #1E40AF;
-  --tw-border: #DBEAFE;
+  --star-active: #D9951A;
 
-  --cn-bg: #FEF2F2;
-  --cn-ink: #991B1B;
-  --cn-border: #FECACA;
+  --tw-bg: #EEF0FE;
+  --tw-ink: #4651B8;
+  --tw-border: #D5DAFA;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.035);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.055);
-  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
+  --cn-bg: #FEF1F3;
+  --cn-ink: #A6263E;
+  --cn-border: #FAD1D9;
+
+  --glow-color: rgba(94, 106, 210, 0.055);
+  --dot-color: rgba(17, 17, 17, 0.06);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.14);
 
   --radius-sm: 7px;
   --radius-md: 10px;
-  --radius-lg: 13px;
+  --radius-lg: 12px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-subtle: #162033;
-  --surface-hover: #1E293B;
-  --border: #243247;
-  --border-strong: #334155;
 
-  --ink: #F1F5F9;
-  --ink-secondary: #CBD5E1;
-  --ink-muted: #94A3B8;
+  /* Linear / Vercel Near-Black Surfaces */
+  --bg: #08090B;
+  --surface: #0E1014;
+  --surface-subtle: #13151A;
+  --surface-elevated: #171920;
+  --surface-hover: #1C1F28;
 
-  --accent: #3B82F6;
-  --accent-hover: #60A5FA;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(96, 165, 250, 0.34);
-  --accent-ink: #93C5FD;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-hover: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
-  --pass: #10B981;
-  --pass-soft: rgba(16, 185, 129, 0.13);
-  --pass-border: rgba(52, 211, 153, 0.32);
-  --pass-ink: #6EE7B7;
+  --ink: #EDEDEF;
+  --ink-secondary: #A1A1AA;
+  --ink-muted: #6E6E7A;
 
-  --range: #60A5FA;
-  --range-soft: rgba(59, 130, 246, 0.14);
-  --range-border: rgba(96, 165, 250, 0.36);
-  --range-ink: #93C5FD;
+  /* Refined Linear Indigo Accent */
+  --accent: #6E7BF2;
+  --accent-hover: #7E8AF5;
+  --accent-solid: #5E6AD2;
+  --accent-solid-hover: #6E7BF2;
+  --accent-soft: rgba(110, 123, 242, 0.13);
+  --accent-border: rgba(110, 123, 242, 0.30);
+  --accent-ink: #A5AEFA;
 
-  --edge: #F59E0B;
-  --edge-soft: rgba(245, 158, 11, 0.13);
-  --edge-border: rgba(251, 191, 36, 0.32);
-  --edge-ink: #FCD34D;
+  /* Desaturated Elegant Semantic Statuses */
+  --pass: #34C78A;
+  --pass-soft: rgba(52, 199, 138, 0.11);
+  --pass-border: rgba(52, 199, 138, 0.26);
+  --pass-ink: #6EE0AD;
 
-  --locked: #F43F5E;
-  --locked-soft: rgba(244, 63, 94, 0.13);
-  --locked-border: rgba(251, 113, 133, 0.32);
-  --locked-ink: #FDA4AF;
+  --range: #649CF5;
+  --range-soft: rgba(100, 156, 245, 0.12);
+  --range-border: rgba(100, 156, 245, 0.28);
+  --range-ink: #9AC0FA;
 
-  --missing: #64748B;
-  --missing-soft: rgba(148, 163, 184, 0.11);
-  --missing-border: rgba(148, 163, 184, 0.25);
-  --missing-ink: #94A3B8;
+  --edge: #E5A43B;
+  --edge-soft: rgba(229, 164, 59, 0.11);
+  --edge-border: rgba(229, 164, 59, 0.28);
+  --edge-ink: #F2C46D;
 
-  --change-bg: rgba(249, 115, 22, 0.15);
-  --change-border: rgba(251, 146, 60, 0.38);
-  --change-ink: #FDBA74;
+  --locked: #E0637A;
+  --locked-soft: rgba(224, 99, 122, 0.11);
+  --locked-border: rgba(224, 99, 122, 0.26);
+  --locked-ink: #F099A8;
 
-  --star-active: #FBBF24;
+  --missing: #6E6E7A;
+  --missing-soft: rgba(161, 161, 170, 0.08);
+  --missing-border: rgba(161, 161, 170, 0.18);
+  --missing-ink: #8C8C98;
 
-  --tw-bg: rgba(59, 130, 246, 0.14);
-  --tw-ink: #93C5FD;
-  --tw-border: rgba(96, 165, 250, 0.28);
+  --change-bg: rgba(234, 138, 72, 0.12);
+  --change-border: rgba(234, 138, 72, 0.28);
+  --change-ink: #F2B080;
 
-  --cn-bg: rgba(239, 68, 68, 0.14);
-  --cn-ink: #FCA5A5;
-  --cn-border: rgba(248, 113, 113, 0.28);
+  --special-bg: rgba(161, 161, 170, 0.09);
+  --special-border: rgba(161, 161, 170, 0.22);
+  --special-ink: #A1A1AA;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.34);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.56);
+  --star-active: #EAB348;
+
+  --tw-bg: rgba(110, 123, 242, 0.11);
+  --tw-ink: #A5AEFA;
+  --tw-border: rgba(110, 123, 242, 0.22);
+
+  --cn-bg: rgba(224, 99, 122, 0.11);
+  --cn-ink: #F099A8;
+  --cn-border: rgba(224, 99, 122, 0.22);
+
+  --glow-color: rgba(94, 106, 210, 0.085);
+  --dot-color: rgba(255, 255, 255, 0.045);
+
+  --shadow-sm: none;
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 *, *::before, *::after {
@@ -147,20 +197,39 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
   color: var(--ink);
-  font-family: "Inter", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
-  line-height: 1.45;
+  font-family: "Inter", -apple-system, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  line-height: 1.48;
   font-size: 13.5px;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+/* Subtle static ambient indigo glow + masked faint dot grid (zero animation) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -10%, var(--glow-color), transparent 70%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 220px, transparent 520px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 220px, transparent 520px);
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-button, input, select {
+button, input, select, textarea {
   font-family: inherit;
   color: inherit;
 }
@@ -169,12 +238,19 @@ button {
   cursor: pointer;
 }
 
-/* Slim Topbar */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   Slim Translucent Topbar (sole backdrop-filter element on main canvas)
+   ===================================================================== */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -183,6 +259,7 @@ button {
 .topbar-inner {
   max-width: 1460px;
   margin: 0 auto;
+  min-height: var(--topbar-h);
   padding: 8px 20px;
   display: flex;
   align-items: center;
@@ -197,16 +274,21 @@ button {
   min-width: 0;
 }
 
+/* Pure CSS Brand Mark matching site icon */
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
-  background: var(--accent);
+  background: linear-gradient(180deg, #6A76E2 0%, #5561C8 100%);
   color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(0, 0, 0, 0.24);
+  user-select: none;
 }
 
 .brand-text {
@@ -215,16 +297,21 @@ button {
 
 .brand-title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--ink);
+}
+
+.brand-title-short {
+  display: none;
 }
 
 .brand-subtitle {
   margin: 1px 0 0;
   font-size: 11.5px;
+  font-weight: 400;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -234,98 +321,142 @@ button {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
+.btn-label-short {
+  display: none;
+}
+
+/* Refined Linear / Vercel Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 31px;
-  padding: 0 11px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-subtle);
   color: var(--ink);
-  transition: all 0.14s ease;
+  box-shadow: var(--inner-highlight);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, transform 0.12s ease-out;
   white-space: nowrap;
 }
 
 .btn:hover {
   background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--surface-elevated);
+  border-color: var(--border-hover);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
   border-color: var(--border-strong);
 }
 
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-solid-hover);
+  border-color: var(--accent-solid-hover);
+  color: #FFFFFF;
 }
 
 .btn-icon {
-  width: 31px;
+  width: 32px;
   padding: 0;
 }
 
 .btn-sm {
-  height: 27px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 11px;
   font-size: 12px;
   border-radius: 7px;
 }
 
-[data-theme="dark"] #themeToggleBtn {
-  color: #FBBF24;
-}
-
-/* Main Workspace */
+/* =====================================================================
+   Main Workspace (Desktop 310px Sticky Dock + 2-Col School Grid)
+   ===================================================================== */
 .workspace {
   max-width: 1460px;
   margin: 0 auto;
-  padding: 13px 20px 36px;
+  padding: 16px 20px 44px;
   display: grid;
   grid-template-columns: 310px minmax(0, 1fr);
-  gap: 15px;
+  gap: 16px;
   align-items: start;
 }
 
-/* Left Sticky Score Dock (310px, zero scroll on 1 laptop viewport) */
+/* Scroll target offsets to clear sticky topbar */
+#resultsSection,
+#statusBar,
+.filter-bar,
+.school-card {
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+/* Left Sticky Score Dock */
 .score-dock {
   position: sticky;
-  top: 62px;
+  top: calc(var(--topbar-h) + 12px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 10px 11px;
+  box-shadow: var(--inner-highlight), var(--shadow-sm);
+  padding: 11px 12px;
 }
 
 .mobile-dock-toggle {
   display: none;
   width: 100%;
+  min-height: 36px;
   border: none;
   background: transparent;
   padding: 2px 0;
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .mobile-dock-chevron {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-muted);
-  transition: transform 0.16s ease;
+  transition: transform 0.18s ease-out;
 }
 
 .score-dock.dock-collapsed .mobile-dock-chevron {
@@ -355,19 +486,37 @@ button {
 .dock-title {
   margin: 0;
   font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 .micro-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
   border-radius: 99px;
   background: var(--accent-soft);
   color: var(--accent-ink);
   border: 1px solid var(--accent-border);
   white-space: nowrap;
+  line-height: 1.3;
+}
+
+.micro-badge-btn {
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, transform 0.12s ease-out;
+}
+
+.micro-badge-btn:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--accent);
+}
+
+.micro-badge-btn:active {
+  transform: scale(0.97);
 }
 
 .dock-header-actions {
@@ -376,54 +525,70 @@ button {
   gap: 5px;
 }
 
+.dock-mode-hint {
+  margin: -3px 0 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
 .mode-pill {
   display: inline-flex;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 2px;
-  gap: 1px;
+  gap: 2px;
 }
 
 .mode-btn {
   border: none;
   background: transparent;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 5px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink-muted);
-  transition: all 0.12s ease;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.mode-btn:hover {
+  color: var(--ink);
 }
 
 .mode-btn.active {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #FFFFFF;
+  font-weight: 600;
 }
 
 .mini-btn {
-  height: 24px;
-  padding: 0 7px;
+  height: 25px;
+  padding: 0 8px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
   font-size: 11px;
-  font-weight: 600;
-  transition: all 0.12s ease;
+  font-weight: 500;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.12s ease-out;
 }
 
 .mini-btn:hover {
   background: var(--surface-hover);
   color: var(--ink);
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
 }
 
-/* Quick Track Switcher Strip (27px) */
+.mini-btn:active {
+  transform: scale(0.97);
+}
+
+/* Quick Track Switcher Strip */
 .dock-track-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: 27px;
+  height: 30px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -432,13 +597,13 @@ button {
 }
 
 .track-sw-btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   border-radius: 6px;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink-secondary);
-  transition: all 0.12s ease;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
 }
 
 .track-sw-btn:hover {
@@ -446,28 +611,34 @@ button {
 }
 
 .track-sw-btn.active {
-  background: var(--surface);
+  background: var(--surface-elevated);
+  border-color: var(--border-hover);
   color: var(--accent-ink);
-  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  box-shadow: var(--inner-highlight);
 }
 
 /* 6 Compact Subject Rows with Exact Score-Aligned Five-Standard Ticks */
 .subjects-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .subject-row {
-  padding: 6px 9px 5px;
+  padding: 7px 9px 6px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
-  transition: border-color 0.14s ease, opacity 0.14s ease;
+  transition: border-color 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.subject-row:hover {
+  border-color: var(--border-hover);
 }
 
 .subject-row.disabled {
-  opacity: 0.5;
+  opacity: 0.48;
   background: var(--bg);
 }
 
@@ -476,7 +647,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
+  flex-wrap: nowrap;
 }
 
 .subject-check-label {
@@ -485,9 +657,15 @@ button {
   gap: 6px;
   cursor: pointer;
   user-select: none;
-  font-weight: 750;
+  font-weight: 600;
   font-size: 12.5px;
   line-height: 1.2;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.subj-name-short {
+  display: none;
 }
 
 .subject-check {
@@ -496,21 +674,23 @@ button {
   accent-color: var(--accent);
   cursor: pointer;
   margin: 0;
+  flex-shrink: 0;
 }
 
 .subject-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .level-badge {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: 5px;
   border: 1px solid transparent;
-  line-height: 1.3;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
@@ -523,20 +703,90 @@ button {
   border-color: var(--missing-border);
 }
 
-.score-readout {
-  min-width: 38px;
-  text-align: right;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  line-height: 1.2;
+.subject-row .score-readout {
+  display: none;
 }
 
-.subject-row.disabled .score-readout {
-  font-size: 11px;
+/* Inline Score Steppers */
+.score-steppers {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hover);
+  background: var(--surface);
+}
+
+.stepper-pill.stepper-max {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.step-btn {
+  position: relative;
+  width: 21px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+.step-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.step-btn:active:not(:disabled) {
+  background: var(--accent-solid);
+  color: #FFFFFF;
+}
+
+.step-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.step-val {
+  min-width: 19px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+  pointer-events: none;
+}
+
+.stepper-pill.stepper-max .step-val {
+  color: var(--accent-ink);
+}
+
+.stepper-sep {
+  font-size: 10.5px;
+  font-weight: 500;
   color: var(--ink-muted);
+  user-select: none;
+}
+
+.score-steppers.single-mode .stepper-sep,
+.score-steppers.single-mode .stepper-max {
+  display: none;
 }
 
 /* Dual-Thumb Range Slider (16px Thumb => 8px Radius Offset) */
@@ -558,46 +808,45 @@ button {
   transform: translateY(-50%);
   left: 0;
   right: 0;
-  height: 5px;
+  height: 4px;
   border-radius: 99px;
   background: var(--border-strong);
-  opacity: 0.55;
+  opacity: 0.6;
   pointer-events: none;
 }
 
-/* Micro Vertical Tick Marks Placed at Exact Score Positions on .dual-track */
 .dual-tick-mark {
   position: absolute;
   top: 50%;
   width: 1px;
-  height: 7px;
+  height: 6px;
   transform: translate(-50%, -50%);
   background: var(--ink-muted);
-  opacity: 0.65;
+  opacity: 0.48;
   pointer-events: none;
   z-index: 2;
 }
 
 .dual-tick-mark.reached-min {
   background: var(--ink);
-  opacity: 0.9;
+  opacity: 0.82;
 }
 
 .dual-tick-mark.reached-max {
   background: var(--accent);
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 .dual-fill {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  height: 5px;
+  height: 4px;
   border-radius: 99px;
   background: var(--accent);
   pointer-events: none;
   z-index: 1;
-  transition: background-color 0.12s ease;
+  transition: background-color 0.14s ease-out;
 }
 
 .subject-row.disabled .dual-fill {
@@ -619,12 +868,12 @@ button {
 }
 
 .dual-range input[type="range"]::-webkit-slider-runnable-track {
-  height: 5px;
+  height: 4px;
   background: transparent;
 }
 
 .dual-range input[type="range"]::-moz-range-track {
-  height: 5px;
+  height: 4px;
   background: transparent;
 }
 
@@ -634,17 +883,22 @@ button {
   pointer-events: auto;
   width: 16px;
   height: 16px;
-  margin-top: -5.5px;
+  margin-top: -6px;
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--surface);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.34);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: transform 0.12s ease-out, box-shadow 0.14s ease-out;
 }
 
 .dual-range input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.14);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--accent-border);
 }
 
 .dual-range input[type="range"].range-min::-webkit-slider-thumb {
@@ -652,7 +906,7 @@ button {
 }
 
 [data-theme="dark"] .dual-range input[type="range"].range-min::-webkit-slider-thumb {
-  background: #E2E8F0;
+  background: #EDEDEF;
 }
 
 .dual-range.single-mode input[type="range"].range-min::-webkit-slider-thumb {
@@ -666,9 +920,10 @@ button {
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--surface);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.34);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   box-sizing: border-box;
+  transition: transform 0.12s ease-out, box-shadow 0.14s ease-out;
 }
 
 .dual-range input[type="range"].range-min::-moz-range-thumb {
@@ -676,7 +931,7 @@ button {
 }
 
 [data-theme="dark"] .dual-range input[type="range"].range-min::-moz-range-thumb {
-  background: #E2E8F0;
+  background: #EDEDEF;
 }
 
 .dual-range.single-mode input[type="range"].range-min::-moz-range-thumb {
@@ -697,36 +952,39 @@ button {
 /* Score-Proportional Staggered Cutoff Legend (Zero Overlap Across All 6 Subjects) */
 .cutoff-legend {
   position: relative;
-  height: 22px;
+  height: 23px;
   margin-top: 3px;
   user-select: none;
 }
 
 .cutoff-legend.single-row {
-  height: 13px;
+  height: 14px;
 }
 
 .cutoff-item {
   position: absolute;
   transform: translateX(-50%);
   font-size: 9.5px;
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   color: var(--ink-muted);
+  opacity: 0.78;
   letter-spacing: -0.02em;
   cursor: pointer;
-  padding: 1px 2px;
-  border-radius: 3px;
-  transition: color 0.12s ease, background-color 0.12s ease;
+  padding: 2px 3px;
+  border-radius: 4px;
+  transition: color 0.14s ease-out, background-color 0.14s ease-out, opacity 0.14s ease-out;
 }
 
 .cutoff-item:hover {
   color: var(--accent-ink);
   background: var(--accent-soft);
+  opacity: 1;
 }
 
 .cutoff-item.row-0 {
-  top: 1px;
+  top: 0px;
 }
 
 .cutoff-item.row-1 {
@@ -737,27 +995,32 @@ button {
   content: "";
   position: absolute;
   left: 50%;
-  top: -4px;
+  top: -3px;
   width: 1px;
   height: 3px;
   transform: translateX(-50%);
   background: var(--border-strong);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .cutoff-item.row-1::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: -14px;
+  top: -15px;
   width: 1px;
-  height: 13px;
+  height: 14px;
   transform: translateX(-50%);
-  background: color-mix(in srgb, var(--border-strong) 80%, transparent);
+  background: var(--border-hover);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .cutoff-item.reached-min {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
+  opacity: 0.96;
 }
 
 .cutoff-item.reached-min::before {
@@ -766,7 +1029,8 @@ button {
 
 .cutoff-item.reached-max {
   color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 600;
+  opacity: 1;
 }
 
 .cutoff-item.reached-max::before {
@@ -779,7 +1043,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 9px;
+  padding: 7px 10px;
   border-radius: 8px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -789,19 +1053,19 @@ button {
 .sum-bar-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
 
 .sum-k {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
 .sum-v {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -813,25 +1077,27 @@ button {
   flex-shrink: 0;
 }
 
-/* Right Main School-First Analytical Column */
+/* =====================================================================
+   Right Main School-First Analytical Column
+   ===================================================================== */
 .main-col {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
-/* Strip 1: School Status Pills + Quick Toggles (~36px) */
+/* Strip 1: School Status KPI Pills + Quick Toggles */
 .status-bar {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 5px 8px;
-  box-shadow: var(--shadow-sm);
+  padding: 6px 9px;
+  box-shadow: var(--inner-highlight), var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -839,7 +1105,7 @@ button {
 .quick-pills-group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -853,59 +1119,90 @@ button {
 .stat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  height: 26px;
-  padding: 0 9px;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-secondary);
-  transition: all 0.13s ease;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.12s ease-out;
   white-space: nowrap;
 }
 
+.stat-pill[hidden] {
+  display: none;
+}
+
 .stat-pill strong {
-  font-weight: 800;
+  font-weight: 600;
+}
+
+.stat-pill .stat-unit {
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
 .stat-pill .stat-sub {
   font-size: 10.5px;
   color: var(--ink-muted);
-  font-weight: 600;
-  margin-left: 2px;
+  font-weight: 500;
+  margin-left: 1px;
 }
 
 .stat-pill:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   background: var(--surface-hover);
   color: var(--ink);
+}
+
+.stat-pill:active {
+  transform: scale(0.98);
 }
 
 .stat-pill.stat-SAFE strong { color: var(--pass); }
 .stat-pill.stat-IN_RANGE strong { color: var(--range); }
 .stat-pill.stat-EDGE strong { color: var(--edge); }
-.stat-pill.stat-LOCKED strong { color: var(--ink-secondary); }
+.stat-pill.stat-LOCKED strong { color: var(--ink); }
+
+.stat-pill.active {
+  font-weight: 600;
+}
+
+.stat-pill.active::after {
+  content: "×";
+  margin-left: 2px;
+  font-size: 12px;
+  opacity: 0.72;
+}
 
 .stat-pill.active.stat-SAFE {
   background: var(--pass-soft);
-  border-color: var(--pass);
+  border-color: var(--pass-border);
   color: var(--pass-ink);
 }
+.stat-pill.active.stat-SAFE .stat-unit,
+.stat-pill.active.stat-SAFE .stat-sub { color: var(--pass-ink); opacity: 0.8; }
+
 .stat-pill.active.stat-IN_RANGE {
   background: var(--range-soft);
-  border-color: var(--range);
+  border-color: var(--range-border);
   color: var(--range-ink);
 }
+.stat-pill.active.stat-IN_RANGE .stat-unit { color: var(--range-ink); opacity: 0.8; }
+
 .stat-pill.active.stat-EDGE {
   background: var(--edge-soft);
-  border-color: var(--edge);
+  border-color: var(--edge-border);
   color: var(--edge-ink);
 }
+.stat-pill.active.stat-EDGE .stat-unit { color: var(--edge-ink); opacity: 0.8; }
+
 .stat-pill.active.stat-LOCKED {
   background: var(--surface-hover);
-  border-color: var(--ink-secondary);
+  border-color: var(--border-strong);
   color: var(--ink);
 }
 
@@ -913,27 +1210,33 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 26px;
-  padding: 0 9px;
+  height: 29px;
+  padding: 0 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-secondary);
-  transition: all 0.13s ease;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.12s ease-out;
   white-space: nowrap;
 }
 
 .toggle-pill:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
+.toggle-pill:active {
+  transform: scale(0.98);
+}
+
 .toggle-pill.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .toggle-pill.toggle-change.active {
@@ -942,19 +1245,24 @@ button {
   color: var(--change-ink);
 }
 
+#favFilterBtn {
+  color: var(--ink);
+  border-color: var(--border-hover);
+}
+
 #favFilterBtn.active {
   background: var(--edge-soft);
-  border-color: var(--edge);
+  border-color: var(--edge-border);
   color: var(--edge-ink);
 }
 
-/* Strip 2: Slim Single-Line Leverage Bar (~32px collapsed) */
+/* Strip 2: Slim Single-Line Leverage Bar */
 .leverage-strip {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 5px 10px;
-  box-shadow: var(--shadow-sm);
+  padding: 6px 11px;
+  box-shadow: var(--inner-highlight), var(--shadow-sm);
 }
 
 .leverage-bar-top {
@@ -962,57 +1270,74 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 22px;
+  min-height: 24px;
 }
 
 .leverage-inline-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   min-width: 0;
 }
 
 .leverage-label {
   font-size: 11.5px;
-  font-weight: 750;
-  color: var(--ink-secondary);
+  font-weight: 600;
+  color: var(--ink-muted);
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 .leverage-inline-chips {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .lev-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 8px;
+  gap: 5px;
+  height: 25px;
+  padding: 0 9px;
   border-radius: 99px;
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-ink);
   font-size: 11.5px;
-  font-weight: 700;
-  transition: all 0.12s ease;
+  font-weight: 600;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.12s ease-out;
   white-space: nowrap;
 }
 
-.lev-chip:hover,
-.lev-chip.active {
+.lev-chip:hover {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #FFFFFF;
 }
 
+.lev-chip:active {
+  transform: scale(0.98);
+}
+
 .lev-chip-sub {
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.88;
+}
+
+.lev-chip-apply {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  opacity: 0.9;
+}
+
+.lev-chip:hover .lev-chip-apply {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .lev-empty-inline {
@@ -1023,13 +1348,14 @@ button {
 .lev-expand-btn {
   border: none;
   background: transparent;
-  padding: 2px 6px;
+  padding: 3px 7px;
   border-radius: 6px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-muted);
   white-space: nowrap;
   flex-shrink: 0;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .lev-expand-btn:hover {
@@ -1039,8 +1365,9 @@ button {
 
 .radar-drawer {
   margin-top: 8px;
-  padding-top: 8px;
+  padding-top: 9px;
   border-top: 1px solid var(--border);
+  animation: expandFade 0.16s ease-out;
 }
 
 .radar-grid {
@@ -1051,52 +1378,73 @@ button {
 
 .radar-card {
   text-align: left;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  transition: all 0.13s ease;
+  gap: 4px;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.12s ease-out;
 }
 
-.radar-card:hover,
-.radar-card.active {
-  border-color: var(--accent);
+.radar-card:hover {
+  border-color: var(--accent-border);
   background: var(--accent-soft);
+}
+
+.radar-card:active {
+  transform: scale(0.98);
 }
 
 .radar-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 6px;
 }
 
 .radar-subj {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
 }
 
+.radar-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .radar-delta {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 99px;
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #FFFFFF;
+}
+
+.radar-apply-cue {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  opacity: 0.85;
+}
+
+.radar-card:hover .radar-apply-cue {
+  opacity: 1;
 }
 
 .radar-metrics {
   font-size: 11px;
-  font-weight: 700;
-  color: var(--pass);
+  font-weight: 600;
+  color: var(--pass-ink);
 }
 
 .radar-preview-names {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1107,50 +1455,25 @@ button {
   grid-column: 1 / -1;
   font-size: 12px;
   color: var(--ink-muted);
-  padding: 4px 6px;
+  padding: 4px 4px;
 }
 
-/* Preview Active Slim Banner */
-.preview-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 6px 11px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  color: var(--ink);
-  font-size: 12px;
-}
-
-.preview-banner-text {
-  font-weight: 600;
-}
-
-.preview-banner-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Strip 3: Compact Filter & Search Bar (~38px) */
+/* Strip 3: Compact Filter & Search Bar */
 .filter-bar {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 5px 8px;
-  box-shadow: var(--shadow-sm);
+  padding: 6px 9px;
+  box-shadow: var(--inner-highlight), var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .filter-row-main {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
@@ -1158,21 +1481,21 @@ button {
   display: inline-flex;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 2px;
-  gap: 1px;
+  gap: 2px;
 }
 
 .seg-btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-secondary);
-  transition: all 0.12s ease;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out, border-color 0.14s ease-out;
   white-space: nowrap;
 }
 
@@ -1181,20 +1504,22 @@ button {
 }
 
 .seg-btn.active {
-  background: var(--surface);
+  background: var(--surface-elevated);
+  border-color: var(--border-hover);
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  box-shadow: var(--inner-highlight);
 }
 
 .search-wrap {
   position: relative;
   flex: 1;
-  min-width: 170px;
+  min-width: 160px;
 }
 
 .search-icon {
   position: absolute;
-  left: 9px;
+  left: 10px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--ink-muted);
@@ -1203,35 +1528,43 @@ button {
 
 .search-input {
   width: 100%;
-  height: 28px;
-  padding: 0 26px 0 28px;
-  border-radius: 7px;
+  height: 30px;
+  padding: 0 30px 0 30px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
-  font-size: 12px;
+  font-size: 12.5px;
+  color: var(--ink);
   outline: none;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
 }
 
 .search-input:focus {
   border-color: var(--accent);
   background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .search-clear {
   position: absolute;
-  right: 4px;
+  right: 3px;
   top: 50%;
   transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border: none;
-  border-radius: 50%;
+  border-radius: 6px;
   background: transparent;
   color: var(--ink-muted);
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .search-clear:hover {
@@ -1240,16 +1573,21 @@ button {
 }
 
 .sort-select {
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 7px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   outline: none;
   cursor: pointer;
+  transition: border-color 0.14s ease-out;
+}
+
+.sort-select:hover {
+  border-color: var(--border-hover);
 }
 
 .sort-select:focus {
@@ -1260,19 +1598,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 7px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .tags-toggle-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   color: var(--ink);
 }
 
@@ -1280,20 +1619,22 @@ button {
   background: var(--accent-soft);
   border-color: var(--accent-border);
   color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .tags-count-badge {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0 5px;
   border-radius: 99px;
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #FFFFFF;
 }
 
 .tags-drawer {
-  padding-top: 6px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
+  animation: expandFade 0.15s ease-out;
 }
 
 .filter-row-tags {
@@ -1304,28 +1645,29 @@ button {
 }
 
 .tag-chip {
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
   font-size: 11.5px;
-  font-weight: 600;
-  transition: all 0.12s ease;
+  font-weight: 500;
+  transition: background-color 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .tag-chip:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   color: var(--ink);
 }
 
 .tag-chip.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
-/* Tiny Results Meta Line + Status Light Legend */
+/* Results Meta Line + Status Light Legend */
 .results-meta {
   display: flex;
   align-items: center;
@@ -1334,8 +1676,13 @@ button {
   gap: 8px;
   font-size: 11.5px;
   color: var(--ink-muted);
-  padding: 0 3px;
+  padding: 2px 3px 0;
   min-height: 22px;
+}
+
+.results-meta strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .meta-right-group {
@@ -1351,7 +1698,7 @@ button {
   flex-wrap: wrap;
   gap: 9px;
   font-size: 11px;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
 }
 
 .dot-legend-item {
@@ -1372,18 +1719,20 @@ button {
   background: var(--surface);
   color: var(--ink-secondary);
   font-size: 11px;
-  font-weight: 650;
-  padding: 2px 8px;
+  font-weight: 500;
+  padding: 3px 9px;
   border-radius: 6px;
+  transition: background-color 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .meta-link-btn:hover {
   background: var(--surface-hover);
+  border-color: var(--border-hover);
   color: var(--ink);
 }
 
 /* =====================================================================
-   2-Column Minimalist School-First Directory (Apple-List Aesthetic)
+   2-Column School-First Directory Grid (Linear-Style Hairline Cards)
    ===================================================================== */
 .schools-grid {
   display: grid;
@@ -1394,11 +1743,13 @@ button {
 
 .school-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--border-strong);
-  border-radius: 11px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border-radius: var(--radius-md);
+  box-shadow: var(--inner-highlight), var(--shadow-sm);
+  transition: border-top-color 0.16s ease-out, border-right-color 0.16s ease-out, border-bottom-color 0.16s ease-out, background-color 0.16s ease-out;
   overflow: hidden;
 }
 
@@ -1406,34 +1757,29 @@ button {
 .school-card.status-IN_RANGE { border-left-color: var(--range); }
 .school-card.status-EDGE { border-left-color: var(--edge); }
 .school-card.status-LOCKED { border-left-color: var(--border-strong); }
-.school-card.status-MISSING { border-left-color: var(--border); opacity: 0.78; }
+.school-card.status-MISSING { border-left-color: var(--border); opacity: 0.72; }
 
+/* IMPORTANT: Never use border-color shorthand here so left status bar stays lit */
 .school-card:hover {
-  border-top-color: var(--border-strong);
-  border-right-color: var(--border-strong);
-  border-bottom-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  border-top-color: var(--border-hover);
+  border-right-color: var(--border-hover);
+  border-bottom-color: var(--border-hover);
+  background: var(--surface-elevated);
 }
 
 .school-card.expanded {
   border-top-color: var(--border-strong);
   border-right-color: var(--border-strong);
   border-bottom-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  background: var(--surface);
 }
 
-.school-card.newly-unlocked {
-  border-color: var(--pass);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pass) 20%, transparent), var(--shadow-md);
-}
-
-/* Collapsed School Header (~74-82px tall, ultra-calm & scannable) */
 .school-card-head {
   padding: 11px 13px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   outline: none;
   user-select: none;
 }
@@ -1460,7 +1806,7 @@ button {
 
 .rank-pill {
   font-size: 10.5px;
-  font-weight: 750;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 5px;
   background: var(--surface-subtle);
@@ -1471,7 +1817,7 @@ button {
 
 .tier-pill {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 1px 6px;
   border-radius: 5px;
   border: 1px solid transparent;
@@ -1494,15 +1840,15 @@ button {
 .school-name {
   margin: 0;
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.28;
 }
 
 .school-city {
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-muted);
   white-space: nowrap;
 }
@@ -1514,16 +1860,6 @@ button {
   flex-shrink: 0;
 }
 
-.upgrade-pill {
-  font-size: 10px;
-  font-weight: 800;
-  padding: 1.5px 6px;
-  border-radius: 99px;
-  background: var(--pass);
-  color: #FFFFFF;
-  white-space: nowrap;
-}
-
 .school-chevron {
   width: 20px;
   height: 20px;
@@ -1531,7 +1867,7 @@ button {
   place-items: center;
   font-size: 12px;
   color: var(--ink-muted);
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 0.18s ease-out, color 0.16s ease-out;
 }
 
 .school-card.expanded .school-chevron {
@@ -1539,7 +1875,6 @@ button {
   color: var(--ink);
 }
 
-/* Row 2: Clean Viable Status Count Chips + Subtle School Metric */
 .school-row-bottom {
   display: flex;
   align-items: center;
@@ -1558,77 +1893,83 @@ button {
 .cnt-chip {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: 11px;
-  font-weight: 650;
-  padding: 1.5px 7px;
+  font-weight: 500;
+  padding: 2px 8px;
   border-radius: 99px;
+  border: 1px solid transparent;
   line-height: 1.3;
   white-space: nowrap;
 }
 
 .cnt-chip.SAFE {
   background: var(--pass-soft);
+  border-color: var(--pass-border);
   color: var(--pass-ink);
 }
 
 .cnt-chip.IN_RANGE {
   background: var(--range-soft);
+  border-color: var(--range-border);
   color: var(--range-ink);
 }
 
 .cnt-chip.EDGE {
   background: var(--edge-soft);
+  border-color: var(--edge-border);
   color: var(--edge-ink);
 }
 
 .cnt-chip.fav-mini {
   background: var(--edge-soft);
+  border-color: var(--edge-border);
   color: var(--edge-ink);
 }
 
 .cnt-muted {
   font-size: 11.5px;
   color: var(--ink-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .school-metric {
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-muted);
   white-space: nowrap;
   flex-shrink: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 45%, transparent);
+  cursor: help;
 }
 
 /* =====================================================================
-   Expanded School Card — STRICT Anti-Clutter Apple-List Minimalism
-   Clean neutral surface + 1px hairline dividers ONLY. ZERO nested boxes!
+   Expanded School Card — Calm Hairline Structure
    ===================================================================== */
 .school-expand {
   border-top: 1px solid var(--border);
-  padding: 9px 13px 10px;
+  padding: 10px 13px 11px;
   background: var(--surface);
-  animation: expandFade 0.14s ease-out;
+  animation: expandFade 0.16s ease-out;
 }
 
 @keyframes expandFade {
-  from { opacity: 0; transform: translateY(-2px); }
+  from { opacity: 0; transform: translateY(-3px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .school-meta-strip {
-  padding-bottom: 8px;
+  padding-bottom: 9px;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .school-meta-line {
   font-size: 11.5px;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .school-meta-stars {
@@ -1638,44 +1979,42 @@ button {
   word-break: break-word;
 }
 
-.school-meta-stars .star-amber {
-  color: var(--edge);
-  letter-spacing: -0.5px;
-}
+.school-meta-stars .star-amber { color: var(--edge); letter-spacing: -0.5px; }
+.school-meta-stars .star-emerald { color: var(--pass); letter-spacing: -0.5px; }
+.school-meta-stars .star-rose { color: var(--locked); letter-spacing: -0.5px; }
 
-.school-meta-stars .star-emerald {
-  color: var(--pass);
-  letter-spacing: -0.5px;
-}
-
-.school-meta-stars .star-rose {
-  color: var(--locked);
-  letter-spacing: -0.5px;
+.school-meta-legend {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
 }
 
 .school-trap-line {
   font-size: 11px;
   color: var(--edge-ink);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-/* Sleek 28px Inline Department Search (when > 10 departments) */
 .school-inline-search {
-  padding: 7px 0 6px;
+  padding: 8px 0 7px;
   border-bottom: 1px solid var(--border);
 }
 
 .school-dept-filter-input {
   width: 100%;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink);
   outline: none;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
+}
+
+.school-dept-filter-input::placeholder {
+  color: var(--ink-muted);
 }
 
 .school-dept-filter-input:focus {
@@ -1683,12 +2022,20 @@ button {
   background: var(--surface);
 }
 
-/* Clean Scrollable Department List */
+/* Desktop Department List (scrollable; removed on mobile to avoid scroll traps) */
 .dept-list {
-  max-height: 430px;
+  max-height: 460px;
   overflow-y: auto;
   scrollbar-width: thin;
   padding-right: 2px;
+}
+
+.dept-section-divider {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 8px 4px 4px;
+  border-bottom: 1px dashed var(--border);
 }
 
 .dept-item {
@@ -1704,10 +2051,10 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 4px;
+  padding: 8px 5px;
   cursor: pointer;
-  border-radius: 6px;
-  transition: background-color 0.1s ease;
+  border-radius: 7px;
+  transition: background-color 0.12s ease-out;
   outline: none;
 }
 
@@ -1717,13 +2064,30 @@ button {
 
 .dept-row.is-nonviable .dept-name {
   color: var(--ink-secondary);
-  font-weight: 500;
+  font-weight: 400;
+}
+
+.dept-row.is-special-excluded {
+  opacity: 0.66;
+}
+
+.dept-row.is-special-excluded:hover {
+  opacity: 0.9;
 }
 
 .dept-row-left {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dept-name-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
   min-width: 0;
   flex: 1;
 }
@@ -1738,29 +2102,43 @@ button {
 .status-dot.SAFE { background: var(--pass); }
 .status-dot.IN_RANGE { background: var(--range); }
 .status-dot.EDGE { background: var(--edge); }
-.status-dot.LOCKED { background: #CBD5E1; }
-[data-theme="dark"] .status-dot.LOCKED { background: #475569; }
+.status-dot.LOCKED { background: #A1A1AA; }
+[data-theme="dark"] .status-dot.LOCKED { background: #52525B; }
 .status-dot.MISSING { background: transparent; border: 1.5px solid var(--missing); }
 
+/* Clean 2-line wrapping for Mainland & long department names */
 .dept-name {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.38;
   min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .dept-item.dept-open .dept-name {
-  white-space: normal;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.dept-badges-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .dept-micro-tag {
-  font-size: 9.5px;
-  font-weight: 650;
-  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 6px;
   border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
@@ -1775,39 +2153,45 @@ button {
   background: var(--change-bg);
 }
 
+.dept-micro-tag.is-special {
+  color: var(--special-ink);
+  border-color: var(--special-border);
+  background: var(--special-bg);
+}
+
 .dept-row-right {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .dept-score {
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-muted);
   white-space: nowrap;
 }
 
 .btn-star {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1;
   display: grid;
   place-items: center;
   padding: 0;
-  transition: transform 0.1s ease, color 0.1s ease, background 0.1s ease;
+  transition: transform 0.12s ease-out, color 0.12s ease-out, background-color 0.12s ease-out;
 }
 
 .btn-star:hover {
   background: var(--surface-hover);
   color: var(--star-active);
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .btn-star.starred {
@@ -1817,9 +2201,9 @@ button {
 .dept-chev {
   font-size: 10.5px;
   color: var(--ink-muted);
-  width: 14px;
+  width: 15px;
   text-align: center;
-  transition: transform 0.14s ease;
+  transition: transform 0.16s ease-out, color 0.14s ease-out;
 }
 
 .dept-item.dept-open .dept-chev {
@@ -1827,23 +2211,47 @@ button {
   color: var(--ink);
 }
 
-/* Minimalist Department Inline Sub-Drawer (MAX 3 quiet sections, ~110-150px) */
+/* Department Inline Sub-Drawer with Labeled Gate Groups */
 .dept-drawer {
-  border-left: 2px solid var(--border-strong);
-  padding: 5px 0 8px 11px;
-  margin: 1px 0 7px 7px;
+  border-left: 2px solid var(--border-hover);
+  padding: 6px 0 9px 12px;
+  margin: 1px 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: expandFade 0.14s ease-out;
+}
+
+.dept-gates-groups {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  animation: expandFade 0.12s ease-out;
 }
 
-/* 1. Compact Gate Quick-Check Pills */
+.dept-gate-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.dept-gate-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 2px 0;
+  min-width: 46px;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
 .dept-gates-line {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   align-items: center;
+  flex: 1;
+  min-width: 0;
 }
 
 .gate-pill {
@@ -1851,8 +2259,8 @@ button {
   align-items: center;
   gap: 3px;
   font-size: 10.5px;
-  font-weight: 600;
-  padding: 1.5px 6px;
+  font-weight: 500;
+  padding: 2px 6px;
   border-radius: 5px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
@@ -1864,19 +2272,19 @@ button {
 .gate-pill.ok {
   color: var(--pass-ink);
   border-color: var(--pass-border);
-  background: var(--surface);
+  background: var(--pass-soft);
 }
 
 .gate-pill.range {
   color: var(--range-ink);
   border-color: var(--range-border);
-  background: var(--surface);
+  background: var(--range-soft);
 }
 
 .gate-pill.fail {
   color: var(--locked-ink);
   border-color: var(--locked-border);
-  background: var(--surface);
+  background: var(--locked-soft);
 }
 
 .gate-pill.miss {
@@ -1897,30 +2305,34 @@ button {
   background: var(--accent-soft);
 }
 
-/* 2. Rating & Concise Intro */
 .dept-meta-line {
   font-size: 11px;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .dept-intro-line {
   font-size: 11.5px;
   color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.dept-note-special {
+  font-size: 11px;
+  color: var(--ink-muted);
   line-height: 1.45;
 }
 
-/* 3. Quiet Colored Text Lines for Changes / Trap Warning (NO thick box!) */
 .dept-note-change {
   font-size: 11px;
   color: var(--change-ink);
-  line-height: 1.42;
+  line-height: 1.45;
 }
 
 .dept-note-warn {
   font-size: 11px;
   color: var(--edge-ink);
-  line-height: 1.42;
+  line-height: 1.45;
 }
 
 .dept-more-btn {
@@ -1928,13 +2340,13 @@ button {
   border: none;
   border-top: 1px dashed var(--border);
   background: transparent;
-  padding: 7px 4px 3px;
+  padding: 9px 4px 4px;
   margin-top: 2px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-muted);
   text-align: center;
-  transition: color 0.12s ease;
+  transition: color 0.14s ease-out;
 }
 
 .dept-more-btn:hover {
@@ -1942,8 +2354,8 @@ button {
 }
 
 .dept-empty-inline {
-  padding: 12px 4px;
-  font-size: 11.5px;
+  padding: 14px 4px;
+  font-size: 12px;
   color: var(--ink-muted);
   text-align: center;
 }
@@ -1952,41 +2364,75 @@ button {
 .empty-state {
   grid-column: 1 / -1;
   background: var(--surface);
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--border-hover);
   border-radius: var(--radius-lg);
-  padding: 32px 20px;
+  padding: 36px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.empty-state h3 { margin: 0; font-size: 15px; }
-.empty-state p { margin: 0; color: var(--ink-muted); max-width: 440px; font-size: 12.5px; }
+.empty-state h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--ink-muted);
+  max-width: 440px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.empty-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
 
 /* Footer */
 .disclaimer-footer {
   max-width: 1460px;
   margin: 0 auto;
-  padding: 15px 20px 28px;
+  padding: 18px 20px 32px;
   border-top: 1px solid var(--border);
   color: var(--ink-muted);
   font-size: 11.5px;
-  line-height: 1.6;
+  line-height: 1.65;
   display: flex;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
 }
 
-/* Modal & Report Card */
+.disclaimer-footer strong {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   Mobile Sticky Bottom Summary Mini-Bar (Hidden on Desktop)
+   ===================================================================== */
+.mobile-result-bar {
+  display: none;
+}
+
+/* =====================================================================
+   Modals (Report Card, Favorites Wishlist, Data Basis, Manual Copy)
+   ===================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.62);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1999,16 +2445,24 @@ button {
 
 .modal-dialog {
   width: 100%;
-  max-width: 620px;
+  max-width: 600px;
   max-height: 88vh;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-hover);
+  border-radius: 14px;
+  box-shadow: var(--inner-highlight), var(--shadow-lg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   animation: modalIn 0.16s ease-out;
+}
+
+.info-dialog {
+  max-width: 520px;
+}
+
+.copy-dialog {
+  max-width: 460px;
 }
 
 @keyframes modalIn {
@@ -2017,17 +2471,32 @@ button {
 }
 
 .modal-header {
-  padding: 13px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.modal-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 .modal-close {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 7px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
@@ -2036,6 +2505,7 @@ button {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
 }
 
 .modal-close:hover {
@@ -2046,10 +2516,12 @@ button {
 .modal-body {
   padding: 15px 18px;
   overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .modal-footer {
-  padding: 11px 18px;
+  padding: 12px 18px;
   border-top: 1px solid var(--border);
   background: var(--surface-subtle);
   display: flex;
@@ -2057,50 +2529,55 @@ button {
   justify-content: flex-end;
   gap: 8px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
+/* Report Poster */
 .report-poster {
-  border-radius: 12px;
+  border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
 }
 
 .poster-hero {
-  background: #0F172A;
-  color: #F8FAFC;
-  padding: 14px 17px;
+  background: #0D0F16;
+  color: #EDEDEF;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .poster-title {
   margin: 0;
-  font-size: 15.5px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .poster-sub {
   margin: 2px 0 0;
   font-size: 11.5px;
-  color: #94A3B8;
+  color: #A1A1AA;
 }
 
 .poster-year-badge {
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 2px 8px;
   border-radius: 99px;
-  background: rgba(59, 130, 246, 0.25);
-  color: #93C5FD;
-  border: 1px solid rgba(96, 165, 250, 0.4);
+  background: rgba(110, 123, 242, 0.18);
+  color: #A5AEFA;
+  border: 1px solid rgba(110, 123, 242, 0.34);
   white-space: nowrap;
 }
 
 .poster-content {
-  padding: 14px 16px 15px;
+  padding: 14px 15px 15px;
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -2109,20 +2586,20 @@ button {
 .poster-scores {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
+  gap: 6px;
 }
 
 .poster-score-cell {
-  padding: 6px 3px;
+  padding: 7px 4px;
   border-radius: 8px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   text-align: center;
 }
 
-.poster-score-subj { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
-.poster-score-val { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-.poster-score-lvl { font-size: 10px; font-weight: 700; color: var(--accent-ink); }
+.poster-score-subj { font-size: 10.5px; font-weight: 500; color: var(--ink-muted); }
+.poster-score-val { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.poster-score-lvl { font-size: 10px; font-weight: 500; color: var(--accent-ink); }
 
 .poster-kpis {
   display: grid;
@@ -2141,38 +2618,42 @@ button {
   gap: 8px;
 }
 
-.poster-kpi-label { font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); }
-.poster-kpi-val { font-size: 14px; font-weight: 800; color: var(--pass); }
-.poster-kpi-sub { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+.poster-kpi-label { font-size: 12px; font-weight: 500; color: var(--ink-secondary); }
+.poster-kpi-val { font-size: 14px; font-weight: 600; color: var(--pass); }
+.poster-kpi-sub { font-size: 11px; font-weight: 500; color: var(--ink-muted); }
 
 .poster-fav-box {
-  padding: 9px 11px;
+  padding: 10px 11px;
   border-radius: 9px;
   background: var(--edge-soft);
   border: 1px solid var(--edge-border);
 }
 
 .poster-fav-box h4 {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--edge-ink);
 }
 
 .poster-fav-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 5px;
 }
 
 .poster-fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11px;
-  font-weight: 650;
-  padding: 2px 7px;
+  font-weight: 500;
+  padding: 2px 8px;
   border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--edge-border);
   color: var(--ink);
+  word-break: break-word;
 }
 
 .poster-lists {
@@ -2182,16 +2663,16 @@ button {
 }
 
 .poster-list-box {
-  padding: 9px 11px;
+  padding: 10px 11px;
   border-radius: 9px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
 }
 
 .poster-list-box h4 {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
@@ -2202,41 +2683,272 @@ button {
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+}
+
+.poster-list-cnt {
+  color: var(--ink-muted);
+  font-weight: 400;
 }
 
 .poster-leverage {
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 9px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--ink);
   font-size: 12px;
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
-/* Toast */
+/* Dedicated Favorites Modal List */
+.fav-empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fav-empty-star {
+  font-size: 28px;
+  color: var(--ink-muted);
+  line-height: 1;
+}
+
+.fav-empty-state h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fav-empty-state p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  max-width: 340px;
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fav-item {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  transition: border-color 0.14s ease-out;
+}
+
+.fav-item:hover {
+  border-color: var(--border-hover);
+}
+
+.fav-item-main {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.14s ease-out;
+}
+
+.fav-item-main:hover {
+  background: var(--surface-hover);
+}
+
+.fav-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fav-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+.fav-status-pill.SAFE { background: var(--pass-soft); border-color: var(--pass-border); color: var(--pass-ink); }
+.fav-status-pill.IN_RANGE { background: var(--range-soft); border-color: var(--range-border); color: var(--range-ink); }
+.fav-status-pill.EDGE { background: var(--edge-soft); border-color: var(--edge-border); color: var(--edge-ink); }
+.fav-status-pill.LOCKED { background: var(--locked-soft); border-color: var(--locked-border); color: var(--locked-ink); }
+
+.fav-school-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fav-dept-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fav-diag {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.fav-remove-btn {
+  width: 38px;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+
+.fav-remove-btn:hover {
+  background: var(--locked-soft);
+  color: var(--locked-ink);
+}
+
+/* Data Basis Info Modal */
+.info-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.info-block h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.info-block p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.standards-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.standards-table th,
+.standards-table td {
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.standards-table thead th {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.standards-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.standards-table tbody tr:last-child th,
+.standards-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.info-disclaimer {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Manual Copy Modal */
+.manual-copy-field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hover);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.manual-copy-field:focus {
+  border-color: var(--accent);
+}
+
+/* Toast (with optional clickable Undo button) */
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%) translateY(14px);
   z-index: 200;
-  background: #0F172A;
-  color: #F8FAFC;
-  padding: 8px 16px;
+  background: #171920;
+  color: #EDEDEF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 15px;
   border-radius: 99px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
 }
 
-[data-theme="dark"] .toast {
-  background: #F8FAFC;
-  color: #0F172A;
+:root:not([data-theme="dark"]) .toast {
+  background: #111111;
+  color: #FAFAFA;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .toast.show {
@@ -2244,7 +2956,37 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Responsive */
+.toast.show.has-action {
+  pointer-events: auto;
+  padding: 6px 8px 6px 14px;
+}
+
+.toast-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-undo-btn {
+  border: 1px solid rgba(110, 123, 242, 0.45);
+  background: rgba(110, 123, 242, 0.22);
+  color: #C7CEFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+
+.toast-undo-btn:hover {
+  background: var(--accent-solid);
+  color: #FFFFFF;
+}
+
+/* =====================================================================
+   Responsive Breakpoints
+   ===================================================================== */
 @media (max-width: 1160px) {
   .radar-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2257,8 +2999,8 @@ button {
 @media (max-width: 920px) {
   .workspace {
     grid-template-columns: 1fr;
-    padding: 10px 14px 32px;
-    gap: 10px;
+    padding: 12px 14px 36px;
+    gap: 11px;
   }
   .score-dock {
     position: static;
@@ -2268,7 +3010,7 @@ button {
   }
   .dock-body {
     margin-top: 8px;
-    padding-top: 8px;
+    padding-top: 9px;
     border-top: 1px solid var(--border);
   }
   .score-dock.dock-collapsed .dock-body {
@@ -2277,180 +3019,462 @@ button {
   .subjects-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 7px;
   }
 }
 
-.subject-row .score-readout {
-  display: none;
-}
-
-.score-steppers {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.stepper-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
-  overflow: hidden;
-}
-
-.stepper-pill.stepper-max {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-}
-
-.step-btn {
-  width: 20px;
-  height: 20px;
-  border: none;
-  background: transparent;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.1s ease, color 0.1s ease;
-}
-
-.step-btn:hover:not(:disabled) {
-  background: var(--surface-hover);
-  color: var(--accent);
-}
-
-.step-btn:active:not(:disabled) {
-  background: var(--accent);
-  color: #FFFFFF;
-}
-
-.step-btn:disabled {
-  opacity: 0.28;
-  cursor: not-allowed;
-}
-
-.step-val {
-  min-width: 18px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ink);
-  user-select: none;
-}
-
-.stepper-pill.stepper-max .step-val {
-  color: var(--accent-ink);
-}
-
-.stepper-sep {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-
-.score-steppers.single-mode .stepper-sep,
-.score-steppers.single-mode .stepper-max {
-  display: none;
-}
-
+/* Primary Mobile Experience (360px - 760px) */
 @media (max-width: 760px) {
+  :root {
+    --topbar-h: 54px;
+  }
+
+  /* Compact single-row mobile topbar (~54px tall) */
   .topbar-inner {
     padding: 8px 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
-  .brand-title { font-size: 14.5px; }
-  .brand-subtitle { white-space: normal; }
-  .topbar-actions { width: 100%; justify-content: flex-end; }
-  .topbar-actions .btn { flex: 1; }
-  .topbar-actions .btn-icon { flex: 0 0 31px; }
+  .brand {
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 10.5px;
+    border-radius: 7px;
+  }
+  .brand-title-full { display: none; }
+  .brand-title-short { display: inline; font-size: 14px; }
+  .brand-subtitle { display: none; }
+  .btn-label-full { display: none; }
+  .btn-label-short { display: inline; }
+  .topbar-actions {
+    gap: 5px;
+  }
+  .topbar-actions .btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .topbar-actions .btn-icon {
+    width: 36px;
+    padding: 0;
+  }
+
   .workspace {
-    padding: 10px 10px 32px;
+    padding: 10px 10px 84px;
+    gap: 10px;
   }
+
   .score-dock {
-    padding: 9px 9px;
+    padding: 10px 10px;
   }
+
+  /* Comfortable mobile tap targets (>= 36px) */
+  .mode-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .mini-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .micro-badge-btn {
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .dock-track-strip {
+    height: auto;
+    min-height: 40px;
+  }
+  .track-sw-btn {
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+
   .subjects-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
+
   .subject-row {
-    padding: 7px 9px 6px;
+    padding: 7px 9px 7px;
   }
+
+  .subject-top {
+    gap: 5px;
+    min-height: 36px;
+  }
+
+  .subject-check-label {
+    min-height: 36px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .subject-check {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Generous mobile steppers that NEVER wrap at 360px */
   .stepper-pill {
-    height: 28px;
+    height: 34px;
     border-radius: 7px;
+    overflow: visible;
   }
+
   .step-btn {
-    width: 26px;
-    height: 26px;
-    font-size: 15px;
+    min-width: 32px;
+    width: 32px;
+    height: 34px;
+    font-size: 16px;
   }
+
+  /* Invisible hit-box expansion for effortless thumb tapping */
+  .step-btn::after {
+    content: "";
+    position: absolute;
+    inset: -3px -2px;
+  }
+
   .step-val {
     min-width: 21px;
     font-size: 13px;
   }
+
   .subject-row .dual-range {
-    height: 26px;
+    height: 28px;
     margin-top: 2px;
     touch-action: pan-y;
   }
+
   .subject-row .dual-range input[type="range"] {
-    height: 26px;
+    height: 28px;
   }
+
   .subject-row .dual-range input[type="range"]::-webkit-slider-thumb {
     width: 20px;
     height: 20px;
-    margin-top: -7.5px;
+    margin-top: -8px;
   }
+
   .subject-row .dual-range input[type="range"]::-moz-range-thumb {
     width: 20px;
     height: 20px;
   }
-  .schools-grid { grid-template-columns: 1fr; }
-  .radar-grid { grid-template-columns: 1fr; }
-  .poster-lists, .poster-kpis { grid-template-columns: 1fr; }
-  .poster-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Enlarged tap area on 5-standard ticks without visual overlap */
+  .cutoff-legend {
+    height: 32px;
+    margin-top: 4px;
+  }
+  .cutoff-legend.single-row {
+    height: 18px;
+  }
+  .cutoff-item {
+    font-size: 10px;
+    padding: 5px 4px;
+    margin-top: -3px;
+  }
+  .cutoff-item.row-0 {
+    top: 1px;
+  }
+  .cutoff-item.row-1 {
+    top: 16px;
+  }
+  .cutoff-item.row-0::before {
+    top: -1px;
+    height: 4px;
+  }
+  .cutoff-item.row-1::before {
+    top: -16px;
+    height: 18px;
+  }
+
+  /* Status & Filter touch targets */
+  .stat-pill,
+  .toggle-pill {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .seg-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .search-input {
+    height: 38px;
+    padding: 0 40px 0 32px;
+    font-size: 13px;
+  }
+
+  .search-clear {
+    width: 36px;
+    height: 36px;
+    right: 1px;
+    font-size: 17px;
+  }
+
+  .sort-select,
+  .tags-toggle-btn {
+    height: 36px;
+    max-height: 36px;
+    line-height: 1;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .lev-chip {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .schools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Zero scroll traps inside expanded school cards on mobile */
+  .dept-list {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .dept-row {
+    padding: 9px 4px;
+  }
+
+  .btn-star {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .dept-more-btn {
+    min-height: 40px;
+    padding: 10px 4px 6px;
+  }
+
+  /* Mobile Sticky Bottom Mini-Bar */
+  .mobile-result-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--surface-elevated) 95%, transparent);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+  }
+
+  .mobile-result-bar.is-hidden {
+    opacity: 0;
+    transform: translateY(calc(100% + 26px));
+    pointer-events: none;
+  }
+
+  .mrb-counts {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mrb-counts strong {
+    font-weight: 600;
+  }
+
+  .mrb-counts .c-safe { color: var(--pass); }
+  .mrb-counts .c-range { color: var(--range); }
+  .mrb-counts .c-edge { color: var(--edge); }
+  .mrb-dot { color: var(--ink-muted); margin: 0 2px; }
+  .mrb-unit { font-size: 11px; color: var(--ink-muted); }
+  .mrb-muted { color: var(--ink-muted); font-size: 12px; }
+
+  .mrb-jump-btn {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--accent-solid);
+    background: var(--accent-solid);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease-out, transform 0.12s ease-out;
+  }
+
+  .mrb-jump-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Position Toast safely above the mobile sticky bottom bar */
+  .toast {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    font-size: 12px;
+  }
+
+  /* Bottom-sheet Modals on Mobile (single clean scroll surface, zero clipping) */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 16px 16px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .modal-header {
+    padding: 13px 15px;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .modal-body {
+    padding: 12px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-footer {
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-footer .btn {
+    height: 38px;
+    flex: 1;
+  }
+
+  .poster-hero {
+    padding: 12px 13px;
+  }
+  .poster-content {
+    padding: 11px 12px 12px;
+    gap: 9px;
+  }
+  .poster-lists,
+  .poster-kpis {
+    grid-template-columns: 1fr;
+  }
+  .poster-scores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fav-remove-btn {
+    width: 44px;
+  }
+}
+
+/* Narrow phones (360px - 400px): guarantee single-line .subject-top with zero wrap/overflow */
+@media (max-width: 400px) {
+  .subj-name-full { display: none; }
+  .subj-name-short { display: inline; }
+  .subject-row {
+    padding: 7px 8px 7px;
+  }
+  .subject-check-label {
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .subject-right {
+    gap: 4px;
+  }
+  .level-badge {
+    font-size: 9.5px;
+    padding: 1px 4px;
+  }
+  .step-btn {
+    min-width: 29px;
+    width: 29px;
+    height: 34px;
+  }
+  .step-val {
+    min-width: 19px;
+    font-size: 12.5px;
+  }
+  .stepper-sep {
+    font-size: 10px;
+  }
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
   </style>
 </head>
 <body>
+  <div style="display:none" aria-hidden="true"><img src="share-300.png" alt="116 學測落點模擬器" width="300" height="300"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18"/>
-            <path d="m19 9-5 5-4-4-3 3"/>
-          </svg>
-        </div>
+        <div class="brand-mark tabular" aria-hidden="true">116</div>
         <div class="brand-text">
-          <h1 class="brand-title">116 學測分數查詢・兩岸落點模擬器</h1>
-          <p class="brand-subtitle">台灣 66 校（2,035 正式簡章系組）× 大陸 60 所 985/211（共 126 校 · 2,188 系組）</p>
+          <h1 class="brand-title">
+            <span class="brand-title-full">116 學測分數查詢・兩岸落點模擬器</span>
+            <span class="brand-title-short">116 學測落點</span>
+          </h1>
+          <p class="brand-subtitle">台灣 66 校（2,035 簡章系組）× 大陸 60 所 985/211（共 126 校 · 2,188 系組）</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-primary btn-top" id="openReportBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
-          <span>生成戰報卡</span>
+        <button type="button" class="btn btn-secondary btn-top" id="openReportBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span class="btn-label-full">生成戰報卡</span>
+          <span class="btn-label-short">戰報卡</span>
         </button>
-        <button type="button" class="btn btn-top" id="shareLinkBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>分享連結</span>
+        <button type="button" class="btn btn-ghost btn-top" id="shareLinkBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="btn-label-full">分享連結</span>
+          <span class="btn-label-short">分享</span>
         </button>
-        <button type="button" class="btn btn-icon btn-top" id="themeToggleBtn" aria-label="切換深色模式" title="切換深色模式"></button>
+        <button type="button" class="btn btn-ghost btn-icon btn-top" id="themeToggleBtn" aria-label="切換淺色模式" title="切換淺色模式"></button>
       </div>
     </div>
   </header>
@@ -2467,7 +3491,7 @@ button {
         <div class="dock-header">
           <div class="dock-title-group">
             <h2 class="dock-title">級分設定</h2>
-            <span class="micro-badge">115五標</span>
+            <button type="button" class="micro-badge micro-badge-btn" id="dataBasisBtn" title="查看資料基準與 115 官方五標">115五標 ⓘ</button>
           </div>
           <div class="dock-header-actions">
             <div class="mode-pill" id="modeSwitchControl" role="group" aria-label="估分模式切換">
@@ -2478,10 +3502,12 @@ button {
           </div>
         </div>
 
+        <p class="dock-mode-hint">單分＝確定級分；範圍＝模考估分區間</p>
+
         <div class="dock-track-strip" id="dockTrackSwitcher" role="group" aria-label="快速切換考科組合">
-          <button type="button" class="track-sw-btn active" data-dock-track="stem">自然組</button>
+          <button type="button" class="track-sw-btn" data-dock-track="stem">自然組</button>
           <button type="button" class="track-sw-btn" data-dock-track="soc">社會組</button>
-          <button type="button" class="track-sw-btn" data-dock-track="all">全 6 科</button>
+          <button type="button" class="track-sw-btn active" data-dock-track="all">全 6 科</button>
         </div>
 
         <div class="subjects-list" id="subjectsList"></div>
@@ -2501,44 +3527,51 @@ button {
     </aside>
 
     <!-- Right Main School-First Analytical Column -->
-    <section class="main-col" aria-label="兩岸大學落點即時模擬結果">
+    <section class="main-col" id="resultsSection" aria-label="兩岸大學落點即時模擬結果">
       <!-- Strip 1: School Status Pills + Quick Toggles -->
       <div class="status-bar" id="statusBar">
         <div class="status-pills-group" id="statusFilterGroup" role="group" aria-label="依學校落點狀態篩選">
-          <button type="button" class="stat-pill stat-SAFE" data-status-filter="SAFE" id="statSafeBtn">
-            <span>✅ 保底可上</span>
+          <button type="button" class="stat-pill stat-SAFE" data-status-filter="SAFE" id="statSafeBtn" aria-pressed="false">
+            <span class="status-dot SAFE" aria-hidden="true"></span>
+            <span>保底</span>
             <strong class="tabular" id="kpiSafeNum">0</strong>
-            <span>校</span>
+            <span class="stat-unit">校</span>
             <span class="stat-sub tabular" id="kpiSafeSub"></span>
           </button>
-          <button type="button" class="stat-pill stat-IN_RANGE" data-status-filter="IN_RANGE" id="statRangeBtn">
-            <span>🎯 區間達標</span>
+          <button type="button" class="stat-pill stat-IN_RANGE" data-status-filter="IN_RANGE" id="statRangeBtn" aria-pressed="false">
+            <span class="status-dot IN_RANGE" aria-hidden="true"></span>
+            <span>區間達標</span>
             <strong class="tabular" id="kpiRangeNum">0</strong>
-            <span>校</span>
+            <span class="stat-unit">校</span>
           </button>
-          <button type="button" class="stat-pill stat-EDGE" data-status-filter="EDGE" id="statEdgeBtn">
-            <span>⚡ 壓線可衝</span>
+          <button type="button" class="stat-pill stat-EDGE" data-status-filter="EDGE" id="statEdgeBtn" aria-pressed="false">
+            <span class="status-dot EDGE" aria-hidden="true"></span>
+            <span>壓線可衝</span>
             <strong class="tabular" id="kpiEdgeNum">0</strong>
-            <span>校</span>
+            <span class="stat-unit">校</span>
           </button>
-          <button type="button" class="stat-pill stat-LOCKED" data-status-filter="LOCKED" id="statLockedBtn">
-            <span>🔒 未達</span>
+          <button type="button" class="stat-pill stat-LOCKED" data-status-filter="LOCKED" id="statLockedBtn" aria-pressed="false">
+            <span class="status-dot LOCKED" aria-hidden="true"></span>
+            <span>未達</span>
             <strong class="tabular" id="kpiLockedNum">0</strong>
-            <span>校</span>
+            <span class="stat-unit">校</span>
           </button>
         </div>
 
         <span class="bar-divider" aria-hidden="true"></span>
 
         <div class="quick-pills-group">
-          <button type="button" class="toggle-pill" id="favFilterBtn" title="只顯示含收藏科系的大學">
+          <button type="button" class="toggle-pill toggle-fav" id="favFilterBtn" title="開啟志願夾清單">
             <span>★ 志願夾 (<span id="favCountNum" class="tabular">0</span>)</span>
           </button>
-          <button type="button" class="toggle-pill toggle-change" id="changes116FilterBtn" title="只顯示 116 正式簡章有檢定／倍率／分組異動的校系">
+          <button type="button" class="toggle-pill toggle-change" id="changes116FilterBtn" aria-pressed="false" title="只顯示 116 正式簡章有檢定／倍率／分組異動的校系">
             <span>116異動</span>
           </button>
-          <button type="button" class="toggle-pill" id="lowCodingFilterBtn" title="隱藏寫碼強度標示為「高」的純資工／重度程式系所">
-            <span>低寫碼</span>
+          <button type="button" class="toggle-pill" id="lowCodingFilterBtn" aria-pressed="false" title="隱藏程式強度標示為「高」的純資工／重度程式系所">
+            <span>少程式</span>
+          </button>
+          <button type="button" class="toggle-pill" id="includeSpecialFilterBtn" aria-pressed="false" title="預設排除需 APCS／術科／特殊組別，避免拉高保底校數；開啟後併入計算">
+            <span>含 APCS／特殊組</span>
           </button>
         </div>
       </div>
@@ -2547,7 +3580,7 @@ button {
       <section class="leverage-strip" id="leverageStrip" aria-label="關鍵提分槓桿">
         <div class="leverage-bar-top">
           <div class="leverage-inline-wrap">
-            <span class="leverage-label">🚀 提分槓桿：</span>
+            <span class="leverage-label">提分槓桿</span>
             <div class="leverage-inline-chips" id="leverageInlineChips"></div>
           </div>
           <button type="button" class="lev-expand-btn" id="toggleLeverageDrawerBtn" aria-expanded="false">展開詳情 ▾</button>
@@ -2564,8 +3597,8 @@ button {
         <div class="filter-row-main">
           <div class="segmented" id="regionControl" role="group" aria-label="地區篩選">
             <button type="button" class="seg-btn active" data-region="ALL">全126校</button>
-            <button type="button" class="seg-btn" data-region="TW">🇹🇼台灣66</button>
-            <button type="button" class="seg-btn" data-region="CN">🇨🇳大陸60</button>
+            <button type="button" class="seg-btn" data-region="TW">台灣66</button>
+            <button type="button" class="seg-btn" data-region="CN">大陸60</button>
           </div>
 
           <div class="segmented" id="trackControl" role="group" aria-label="組別篩選">
@@ -2575,8 +3608,8 @@ button {
           </div>
 
           <div class="search-wrap">
-            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" class="search-input" id="searchInput" placeholder="搜大學或科系（如：台大、華南理工、光電、物理…）" autocomplete="off">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="搜尋學校、科系…" autocomplete="off">
             <button type="button" class="search-clear" id="searchClear" style="display: none;" aria-label="清除搜尋">×</button>
           </div>
 
@@ -2613,17 +3646,23 @@ button {
       台灣端涵蓋 <strong>66 所大學、2,035 個 116 學年度大學申請入學正式簡章系組</strong>（含檢定標準、倍率與 116 最新分組／改制異動），搭配 <strong>115 學測官方五標與實戰門檻</strong>（<span id="footerStandardsNote"></span>）；大陸端涵蓋 <strong>60 所 985/211 及特區強校（153 個招生大類）</strong>，依 <strong>2025–2026 對台免試招生簡章與中國教育部學科評估</strong>彙整。所有試算於瀏覽器離線完成，僅供選填志願與備考策略參考。
     </div>
     <div>
-      <span>116 GSAT Cross-Strait Simulator · V2</span>
+      <span>116 GSAT Cross-Strait Simulator</span>
     </div>
   </footer>
+
+  <!-- Mobile Sticky Bottom Summary Mini-Bar (hidden on desktop & when results visible) -->
+  <div class="mobile-result-bar" id="mobileResultBar" aria-label="即時落點摘要">
+    <div class="mrb-counts tabular" id="mobileResultCounts"></div>
+    <button type="button" class="mrb-jump-btn" id="mobileJumpResultsBtn">看結果 ↓</button>
+  </div>
 
   <!-- Report Card Modal -->
   <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-label="個人學測落點戰報卡">
     <div class="modal-dialog report-dialog">
       <div class="modal-header">
         <div>
-          <h2 style="margin: 0; font-size: 16px; font-weight: 800;">個人落點戰報卡</h2>
-          <p style="margin: 2px 0 0; font-size: 12px; color: var(--ink-muted);">可截圖保存或一鍵複製純文字貼至 Line／IG／微信</p>
+          <h2 class="modal-title">個人落點戰報卡</h2>
+          <p class="modal-subtitle">可截圖保存或一鍵複製純文字貼至 Line／IG／微信</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="reportModal" aria-label="關閉">×</button>
       </div>
@@ -2631,8 +3670,80 @@ button {
         <div id="reportPosterWrap"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-sm" id="copyReportLinkBtn">🔗 複製專屬連結</button>
-        <button type="button" class="btn btn-primary btn-sm" id="copyReportTextBtn">📋 複製純文字戰報</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copyReportLinkBtn">複製專屬連結</button>
+        <button type="button" class="btn btn-primary btn-sm" id="copyReportTextBtn">複製純文字戰報</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites / Wishlist Dedicated Modal -->
+  <div class="modal-backdrop" id="favoritesModal" role="dialog" aria-modal="true" aria-label="我的志願夾">
+    <div class="modal-dialog fav-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="favoritesModalTitle">★ 我的志願夾</h2>
+          <p class="modal-subtitle">依目前級分即時排序，點擊科系可直接跳轉展開詳情</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="favoritesModalBody"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="favModalClearAllBtn" hidden>清空志願夾</button>
+        <button type="button" class="btn btn-primary btn-sm" id="favModalToggleFilterBtn">只看志願學校</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Basis & 115 Five-Standards Info Modal -->
+  <div class="modal-backdrop" id="dataBasisModal" role="dialog" aria-modal="true" aria-label="資料基準與 115 五標說明">
+    <div class="modal-dialog info-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">資料基準與 115 五標說明</h2>
+          <p class="modal-subtitle">模擬結果皆於瀏覽器離線即時試算</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="dataBasisModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-blocks">
+          <div class="info-block">
+            <h3>台灣大學申請入學（66 校 · 2,035 系組）</h3>
+            <p>採用 <strong>116 學年度正式簡章</strong>檢定標準與篩選倍率，搭配 <strong>115 學測官方五標</strong>與 <strong>115 一階篩選結果</strong>推估。壓線同分（餘裕 0）與標示「116異動」之系組採保守判讀，需餘裕 +1 級以上才列為保底；APCS／術科／特殊組預設不計入校數。</p>
+          </div>
+          <div class="info-block">
+            <h3>大陸對台免試招生（60 校 · 153 招生大類）</h3>
+            <p>採用 <strong>2025–2026 學年度對台免試招生簡章</strong>與中國教育部學科評估等級彙整，涵蓋 C9、985、頂尖 211 與特區重點高校。</p>
+          </div>
+          <div class="info-block">
+            <h3>115 學測官方五標參考</h3>
+            <div id="dataBasisTableWrap"></div>
+          </div>
+          <p class="info-disclaimer">本工具試算結果僅供選填志願與備考策略參考，實際招收標準、超額篩選與面試規定一律以各校當年度官方簡章與最新公告為準。</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="dataBasisModal">了解</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Copy Fallback Modal -->
+  <div class="modal-backdrop" id="manualCopyModal" role="dialog" aria-modal="true" aria-label="手動複製內容">
+    <div class="modal-dialog copy-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">手動複製</h2>
+          <p class="modal-subtitle" id="manualCopyHint">瀏覽器限制自動複製，請直接按 Ctrl+C 或長按下方文字複製</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="manualCopyModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <textarea class="manual-copy-field" id="manualCopyField" rows="3" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="manualCopyModal">完成</button>
       </div>
     </div>
   </div>
@@ -2873,6 +3984,48 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     'cn-suda': '蘇大',
     'cn-szu': '深大',
     'cn-jnu': '暨大'
+  };
+
+  const SPECIAL_TRACK_RE = /APCS組|資安組|特殊選才|運動績優|願景組|願景計畫|飛鳶組|青年儲蓄/;
+
+  function isSpecialPrereqProgram(program) {
+    if (!program) return false;
+    return Boolean(
+      program.requiresApcs ||
+      program.requiresSkillTest ||
+      SPECIAL_TRACK_RE.test(program.dept || '')
+    );
+  }
+
+  function getSpecialPrereqLabel(program) {
+    if (!program) return '';
+    if (program.requiresApcs || /APCS組/.test(program.dept || '')) return '需 APCS';
+    if (program.requiresSkillTest) return '需術科';
+    if (SPECIAL_TRACK_RE.test(program.dept || '')) return '特殊組';
+    return '';
+  }
+
+  // Common department abbreviations & Taiwan/Mainland synonyms for search
+  const DEPT_SEARCH_ALIASES = {
+    資工: ['資訊工程', '資工', '計算機科學', '計算機類', '軟體工程'],
+    電機: ['電機工程', '電機', '電氣工程'],
+    資管: ['資訊管理', '資管'],
+    財金: ['財務金融', '財金', '金融學', '財務管理'],
+    材料: ['材料科學', '材料工程', '材料'],
+    機械: ['機械工程', '機械'],
+    化工: ['化學工程', '化工'],
+    土木: ['土木工程', '土木'],
+    醫科: ['醫學系', '臨床醫學', '醫科'],
+    牙醫: ['牙醫學系', '口腔醫學', '牙醫'],
+    光電: ['光電'],
+    經濟: ['經濟'],
+    企管: ['企業管理', '工商管理', '企管'],
+    國貿: ['國際貿易', '國際企業', '國貿', '國際經濟與貿易'],
+    電資: ['電機', '資訊工程', '電資', '電子資訊', '計算機'],
+    ai: ['ai', '人工智慧', '人工智能'],
+    人工智慧: ['人工智慧', '人工智能', 'ai'],
+    人工智能: ['人工智能', '人工智慧', 'ai'],
+    半導體: ['半導體', '微電子', '積體電路']
   };
 
   function normalizeSearchText(str) {
@@ -3399,12 +4552,29 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           break;
         }
       }
+      // Only full-score maxed rules without 116 changes can pass at margin === 0;
+      // exact ties on last year's screening cutoff (and 116-changed programs without margin >= 1) classify as EDGE.
+      if (allMaxed && !program.changes116) {
+        return {
+          status: 'PASS',
+          statusLabel: '穩過一階',
+          badgeIcon: '✅',
+          diagnosis: `滿級達標｜${ruleBrief}`,
+          tinyGap: '',
+          minMargin: 0,
+          checks,
+          ruleResults,
+          missingSubjects: []
+        };
+      }
       return {
-        status: 'PASS',
-        statusLabel: '穩過一階',
-        badgeIcon: '✅',
-        diagnosis: allMaxed ? `滿級達標｜${ruleBrief}` : `達一階門檻｜${ruleBrief}`,
-        tinyGap: '',
+        status: 'EDGE',
+        statusLabel: '壓線可衝',
+        badgeIcon: '⚡',
+        diagnosis: program.changes116
+          ? `116異動壓線（需餘裕+1才保底）｜${ruleBrief}`
+          : `壓去年門檻線（無餘裕）｜${ruleBrief}`,
+        tinyGap: `${worstRule.shortKey}壓線`,
         minMargin: 0,
         checks,
         ruleResults,
@@ -3863,6 +5033,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
       let minMargin = 999;
       let worstRule = null;
+      let allMaxed = true;
       const ruleLen = rules ? rules.length : 0;
       for (let i = 0; i < ruleLen; i++) {
         const rule = rules[i];
@@ -3880,6 +5051,9 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         }
         if (!rMiss) {
           const m = sum - rule.minScore;
+          if (!(m > 0 || rule.minScore === subjs.length * 15)) {
+            allMaxed = false;
+          }
           if (m < minMargin) {
             minMargin = m;
             worstRule = rule;
@@ -3896,7 +5070,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           ? { minScore: worstRule.minScore, maxPossible: worstRule.subjects.length * 15 }
           : null;
         if (checkSpecialSuperScreen(program, userState, 0, worstInfo)) return 'EDGE';
-        return 'PASS';
+        if (allMaxed && !program.changes116) return 'PASS';
+        return 'EDGE';
       }
       if (minMargin === -1) return 'EDGE';
       return 'LOCKED';
@@ -4274,7 +5449,19 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   }
 
   function programMatchesToken(program, tok) {
-    if (getProgramSearchHay(program).includes(tok)) return true;
+    const hay = getProgramSearchHay(program);
+    if (hay.includes(tok)) return true;
+    const aliasKey = DEPT_SEARCH_ALIASES[tok]
+      ? tok
+      : tok.length >= 2 && tok.endsWith('系') && DEPT_SEARCH_ALIASES[tok.slice(0, -1)]
+      ? tok.slice(0, -1)
+      : null;
+    if (aliasKey) {
+      const expansions = DEPT_SEARCH_ALIASES[aliasKey];
+      for (let i = 0; i < expansions.length; i++) {
+        if (hay.includes(normalizeSearchText(expansions[i]))) return true;
+      }
+    }
     const pTags = program.tags;
     if (pTags) {
       for (let i = 0; i < pTags.length; i++) {
@@ -4284,10 +5471,22 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     return false;
   }
 
+  function matchesProgramSearch(program, rawQuery) {
+    const q = (rawQuery || '').trim();
+    if (!q) return true;
+    const tokens = normalizeSearchText(q).split(/\s+/).filter(Boolean);
+    for (let i = 0; i < tokens.length; i++) {
+      if (!programMatchesToken(program, tokens[i])) return false;
+    }
+    return true;
+  }
+
   /**
    * School-First ultra-fast evaluation across all 126 schools / 2,188 programs (< 15ms).
    * Returns per-school summary + matchedPrograms sorted by status (SAFE -> IN_RANGE -> EDGE -> LOCKED -> MISSING),
    * then strengthScore descending, then maxMargin descending.
+   * Special-prerequisite tracks (APCS / skill test / special tracks) are excluded from school counts/ranking by default
+   * unless opts.includeSpecial is true, while remaining visible in matchedPrograms with excludedSpecial=true.
    */
   function evaluateAllSchools(schools, rangeState, fiveStandards, filterOpts) {
     const opts = filterOpts || {};
@@ -4301,6 +5500,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     const lowCoding = Boolean(opts.lowCoding);
     const onlyChanges116 = Boolean(opts.onlyChanges116);
     const onlyFav = Boolean(opts.onlyFav);
+    const includeSpecial = Boolean(opts.includeSpecial);
     const favoriteIds = opts.favoriteIds || null;
     const rawSearch = (opts.search || '').trim();
     const searchTokens = rawSearch ? normalizeSearchText(rawSearch).split(/\s+/).filter(Boolean) : null;
@@ -4323,6 +5523,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       let edgeCount = 0;
       let lockedCount = 0;
       let missingCount = 0;
+      let specialExcludedCount = 0;
+      let specialNonMissingCount = 0;
       let favCount = 0;
 
       for (let pi = 0; pi < schoolProgs.length; pi++) {
@@ -4358,20 +5560,34 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         }
 
         const ev = evaluateProgramRangeWithBounds(prog, minState, maxState, singlePoint, fiveStandards, school);
-        if (ev.status === 'SAFE') safeCount++;
-        else if (ev.status === 'IN_RANGE') inRangeCount++;
-        else if (ev.status === 'EDGE') edgeCount++;
-        else if (ev.status === 'LOCKED') lockedCount++;
-        else missingCount++;
+        const isSpecial = isSpecialPrereqProgram(prog);
+        const specialLabel = isSpecial ? getSpecialPrereqLabel(prog) : '';
+        const excludedSpecial = isSpecial && !includeSpecial;
+
+        if (excludedSpecial) {
+          specialExcludedCount++;
+          if (ev.status !== 'MISSING') specialNonMissingCount++;
+        } else {
+          if (ev.status === 'SAFE') safeCount++;
+          else if (ev.status === 'IN_RANGE') inRangeCount++;
+          else if (ev.status === 'EDGE') edgeCount++;
+          else if (ev.status === 'LOCKED') lockedCount++;
+          else missingCount++;
+        }
 
         if (favoriteIds && favoriteIds.has(prog.id)) favCount++;
 
-        matchedPrograms.push({ program: prog, eval: ev });
+        matchedPrograms.push({ program: prog, eval: ev, isSpecial, specialLabel, excludedSpecial });
       }
 
       if (hasProgramFilter && matchedPrograms.length === 0) continue;
 
       matchedPrograms.sort((a, b) => {
+        const aViable = a.eval.status === 'SAFE' || a.eval.status === 'IN_RANGE' || a.eval.status === 'EDGE';
+        const bViable = b.eval.status === 'SAFE' || b.eval.status === 'IN_RANGE' || b.eval.status === 'EDGE';
+        const aGroup = aViable ? (a.excludedSpecial ? 1 : 0) : a.excludedSpecial ? 3 : 2;
+        const bGroup = bViable ? (b.excludedSpecial ? 1 : 0) : b.excludedSpecial ? 3 : 2;
+        if (aGroup !== bGroup) return aGroup - bGroup;
         const sDiff = STATUS_SORT_RANK[a.eval.status] - STATUS_SORT_RANK[b.eval.status];
         if (sDiff !== 0) return sDiff;
         const scoreA = a.program.strengthScore || 0;
@@ -4386,6 +5602,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       else if (inRangeCount > 0) bestStatus = 'IN_RANGE';
       else if (edgeCount > 0) bestStatus = 'EDGE';
       else if (lockedCount > 0) bestStatus = 'LOCKED';
+      else if (missingCount > 0) bestStatus = 'MISSING';
+      else if (specialNonMissingCount > 0) bestStatus = 'LOCKED';
       else bestStatus = 'MISSING';
 
       results.push({
@@ -4395,6 +5613,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         edgeCount,
         lockedCount,
         missingCount,
+        specialExcludedCount,
         viableCount,
         totalMatched: matchedPrograms.length,
         favCount,
@@ -4411,7 +5630,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
    * Reports BOTH newSchoolsUnlocked (0 viable -> >=1 viable OR 0 safe -> >=1 safe)
    * AND newProgramsUnlocked (programs advancing status tier).
    */
-  function computeSchoolLeverageRadar(schools, rangeState, fiveStandards) {
+  function computeSchoolLeverageRadar(schools, rangeState, fiveStandards, opts) {
+    const includeSpecial = Boolean(opts && opts.includeSpecial);
     const singlePoint = isSinglePointMode(rangeState);
     const baseMin = extractBoundState(rangeState, 'min');
     const baseMax = singlePoint ? baseMin : extractBoundState(rangeState, 'max');
@@ -4429,6 +5649,10 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       let vCnt = 0;
       let sCnt = 0;
       for (let pi = 0; pi < progs.length; pi++) {
+        if (!includeSpecial && isSpecialPrereqProgram(progs[pi])) {
+          arr[pi] = null;
+          continue;
+        }
         const st = evaluateProgramStatusOnly(progs[pi], baseMin, baseMax, singlePoint, fiveStandards, school);
         arr[pi] = st;
         if (st === 'SAFE') {
@@ -4485,6 +5709,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
           for (let pi = 0; pi < progs.length; pi++) {
             const prevSt = prevArr[pi];
+            if (prevSt === null) continue;
             const nextSt = evaluateProgramStatusOnly(progs[pi], simMin, simMax, singlePoint, fiveStandards, school);
             if (nextSt === 'SAFE') {
               nextS++;
@@ -4601,7 +5826,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     };
   }
 
-  function encodeStateToQuery(rangeState) {
+  function encodeStateToQuery(rangeState, extraOpts) {
     const params = new URLSearchParams();
     for (let i = 0; i < SUBJECTS.length; i++) {
       const k = SUBJECTS[i].key;
@@ -4614,7 +5839,19 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         params.set(k, `${e.min}-${e.max}`);
       }
     }
+    if (extraOpts && extraOpts.includeSpecial) {
+      params.set('sp', '1');
+    }
     return params.toString();
+  }
+
+  function decodeExtraFromQuery(searchStr) {
+    if (!searchStr) return { includeSpecial: false };
+    const params = new URLSearchParams(searchStr.startsWith('?') ? searchStr.slice(1) : searchStr);
+    const sp = (params.get('sp') || '').trim().toLowerCase();
+    return {
+      includeSpecial: sp === '1' || sp === 'true'
+    };
   }
 
   function decodeQueryToState(searchStr) {
@@ -4741,6 +5978,10 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     DEFAULT_RANGE_STATE,
     TEST_PRESETS,
     normalizeSearchText,
+    isSpecialPrereqProgram,
+    getSpecialPrereqLabel,
+    programMatchesToken,
+    matchesProgramSearch,
     cloneState,
     isSinglePointMode,
     extractBoundState,
@@ -4756,6 +5997,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     computeSums,
     encodeStateToQuery,
     decodeQueryToState,
+    decodeExtraFromQuery,
     buildReportText
   };
 });
@@ -4773,6 +6015,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   const TOTAL_PROGRAM_COUNT = ALL_SCHOOLS.reduce((sum, s) => sum + (s.programs ? s.programs.length : 0), 0);
 
   const initialScores = EV.decodeQueryToState(window.location.search) || EV.cloneState(EV.DEFAULT_RANGE_STATE);
+  const initialExtra = EV.decodeExtraFromQuery(window.location.search);
 
   const VALID_PROGRAM_IDS = new Set();
   for (const s of ALL_SCHOOLS) {
@@ -4810,6 +6053,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     onlyFav: false,
     onlyChanges116: false,
     lowCoding: false,
+    includeSpecial: Boolean(initialExtra.includeSpecial),
     region: 'ALL',
     track: 'ALL',
     selectedTags: new Set(),
@@ -4817,7 +6061,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     leverageExpanded: false,
     search: '',
     sort: 'viable_rank',
-    previewLeverageId: null,
     expandedSchoolIds: new Set(),
     expandedDeptIds: new Set(),
     showNonViableSchoolIds: new Set(),
@@ -4827,16 +6070,24 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     theme: 'dark'
   };
 
-  // Memoize leverage radar by serialized score state so filtering/sorting is instantaneous
+  // Memoize leverage radar by serialized score + includeSpecial state
   let cachedLevKey = null;
   let cachedLevList = [];
   let lastRenderedMap = new Map();
+  let lastUndoAction = null;
+
+  function hasAnyEnabledSubject(scores) {
+    return EV.SUBJECTS.some((s) => scores[s.key] && scores[s.key].enabled);
+  }
 
   function getCachedLeverageList() {
-    const key = EV.encodeStateToQuery(state.scores);
+    if (!hasAnyEnabledSubject(state.scores)) return [];
+    const key = EV.encodeStateToQuery(state.scores, { includeSpecial: state.includeSpecial });
     if (key !== cachedLevKey) {
       cachedLevKey = key;
-      cachedLevList = EV.computeSchoolLeverageRadar(ALL_SCHOOLS, state.scores, FIVE_STANDARDS);
+      cachedLevList = EV.computeSchoolLeverageRadar(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, {
+        includeSpecial: state.includeSpecial
+      });
     }
     return cachedLevList;
   }
@@ -4853,6 +6104,10 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   function applyTheme(theme, persist = true) {
     state.theme = theme;
     document.documentElement.dataset.theme = theme;
+    const metaTheme = document.getElementById('metaThemeColor');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#08090B' : '#FAFAFA');
+    }
     if (persist) {
       try {
         localStorage.setItem('gsat116_theme', theme);
@@ -4864,8 +6119,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       btn.title = theme === 'dark' ? '切換淺色模式' : '切換深色模式';
       btn.innerHTML =
         theme === 'dark'
-          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     }
   }
 
@@ -4881,13 +6136,13 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
   function syncUrl() {
     try {
-      const q = EV.encodeStateToQuery(state.scores);
+      const q = EV.encodeStateToQuery(state.scores, { includeSpecial: state.includeSpecial });
       window.history.replaceState(null, '', `${window.location.pathname}?${q}`);
     } catch (_) {}
   }
 
   function getShareUrl() {
-    const q = EV.encodeStateToQuery(state.scores);
+    const q = EV.encodeStateToQuery(state.scores, { includeSpecial: state.includeSpecial });
     if (window.location.protocol === 'file:') {
       return `${window.location.pathname}?${q}`;
     }
@@ -4895,13 +6150,64 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   }
 
   let toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, opts) {
     const el = document.getElementById('toast');
     if (!el) return;
-    el.textContent = msg;
+    const undoFn = opts && typeof opts.undoFn === 'function' ? opts.undoFn : null;
+    const duration = (opts && opts.duration) || (undoFn ? 5500 : 2400);
+    lastUndoAction = undoFn;
+
+    if (undoFn) {
+      el.innerHTML = `<span class="toast-msg">${escapeHtml(msg)}</span><button type="button" class="toast-undo-btn" data-toast-undo="1">復原</button>`;
+      el.classList.add('has-action');
+    } else {
+      el.textContent = msg;
+      el.classList.remove('has-action');
+    }
+
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+      lastUndoAction = null;
+    }, duration);
+  }
+
+  function openModal(modalId) {
+    const el = document.getElementById(modalId);
+    if (!el) return;
+    document.querySelectorAll('.modal-backdrop.open').forEach((m) => {
+      if (m.id !== modalId) m.classList.remove('open');
+    });
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+    document.body.style.overflow = '';
+  }
+
+  function openManualCopyModal(text, hint) {
+    const field = document.getElementById('manualCopyField');
+    const hintEl = document.getElementById('manualCopyHint');
+    if (hintEl) {
+      hintEl.textContent = hint || '瀏覽器限制自動複製，請直接按 Ctrl+C 或長按下方文字複製';
+    }
+    if (field) {
+      field.value = text;
+      field.rows = text.includes('\n') ? 7 : 2;
+    }
+    openModal('manualCopyModal');
+    if (field) {
+      setTimeout(() => {
+        field.focus();
+        field.select();
+        try {
+          field.setSelectionRange(0, text.length);
+        } catch (_) {}
+      }, 30);
+    }
   }
 
   async function copyText(text, successMsg) {
@@ -4912,19 +6218,31 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         return;
       }
     } catch (_) {}
+
+    let copied = false;
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
     try {
-      document.execCommand('copy');
-      showToast(successMsg);
+      ta.setSelectionRange(0, text.length);
+      copied = Boolean(document.execCommand('copy'));
     } catch (_) {
-      showToast('複製失敗，請手動選取複製');
+      copied = false;
     }
     document.body.removeChild(ta);
+
+    if (copied) {
+      showToast(successMsg);
+    } else {
+      openManualCopyModal(text);
+    }
   }
 
   function renderStars(count) {
@@ -4952,11 +6270,37 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     return school.name.replace(/^國立/, '');
   }
 
+  function applyTrackPreset(preset) {
+    if (preset === 'stem') {
+      state.scores.zh.enabled = true;
+      state.scores.en.enabled = true;
+      state.scores.ma.enabled = true;
+      state.scores.sci.enabled = true;
+      state.scores.mb.enabled = false;
+      state.scores.soc.enabled = false;
+    } else if (preset === 'soc') {
+      state.scores.zh.enabled = true;
+      state.scores.en.enabled = true;
+      state.scores.mb.enabled = true;
+      state.scores.soc.enabled = true;
+      state.scores.ma.enabled = false;
+      state.scores.sci.enabled = false;
+    } else {
+      for (const s of EV.SUBJECTS) {
+        state.scores[s.key].enabled = true;
+      }
+    }
+    syncUrl();
+    updateScoreDockUI();
+    renderAnalytics();
+  }
+
   // Mount 6-row Dual-Thumb Score Dock with Exact Score-Aligned Five-Standard Ticks
   function mountScoreDock() {
     const listEl = document.getElementById('subjectsList');
     listEl.innerHTML = EV.SUBJECTS.map((s) => {
       const ticks = EV.computeSliderCutoffTicks(s.key, FIVE_STANDARDS);
+      const compactLabel = s.short === '數A' || s.short === '數B' ? s.short : s.name;
       const trackTicksHtml = ticks
         .map(
           (t) =>
@@ -4975,7 +6319,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           <div class="subject-top">
             <label class="subject-check-label">
               <input type="checkbox" class="subject-check" data-check="${s.key}" aria-label="${s.name}有考">
-              <span>${s.name}</span>
+              <span class="subj-name-full">${s.name}</span>
+              <span class="subj-name-short">${compactLabel}</span>
             </label>
             <div class="subject-right">
               <span class="level-badge" data-level-badge="${s.key}"></span>
@@ -5012,7 +6357,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       if (!chk) return;
       const key = chk.dataset.check;
       state.scores[key].enabled = chk.checked;
-      state.previewLeverageId = null;
       syncUrl();
       updateScoreDockUI();
       renderAnalytics();
@@ -5043,7 +6387,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         maxEl.value = String(clamped);
       }
 
-      state.previewLeverageId = null;
       syncUrl();
       updateScoreDockUI();
       renderAnalytics();
@@ -5074,7 +6417,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           if (entry.min > next) entry.min = next;
         }
 
-        state.previewLeverageId = null;
         syncUrl();
         updateScoreDockUI();
         renderAnalytics();
@@ -5106,7 +6448,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           }
         }
 
-        state.previewLeverageId = null;
         syncUrl();
         updateScoreDockUI();
         renderAnalytics();
@@ -5142,7 +6483,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         }
       }
 
-      state.previewLeverageId = null;
       syncUrl();
       updateScoreDockUI();
       renderAnalytics();
@@ -5164,6 +6504,9 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           entry.min = mid;
           entry.max = mid;
         }
+        if (state.statusFilter === 'IN_RANGE') {
+          state.statusFilter = 'ALL';
+        }
       } else {
         for (const s of EV.SUBJECTS) {
           const entry = state.scores[s.key];
@@ -5179,9 +6522,9 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       }
 
       state.inputMode = nextMode;
-      state.previewLeverageId = null;
       syncUrl();
       updateScoreDockUI();
+      updateFilterControlsUI();
       renderAnalytics();
     });
 
@@ -5189,30 +6532,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     document.getElementById('dockTrackSwitcher').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-dock-track]');
       if (!btn) return;
-      const preset = btn.dataset.dockTrack;
-      if (preset === 'stem') {
-        state.scores.zh.enabled = true;
-        state.scores.en.enabled = true;
-        state.scores.ma.enabled = true;
-        state.scores.sci.enabled = true;
-        state.scores.mb.enabled = false;
-        state.scores.soc.enabled = false;
-      } else if (preset === 'soc') {
-        state.scores.zh.enabled = true;
-        state.scores.en.enabled = true;
-        state.scores.mb.enabled = true;
-        state.scores.soc.enabled = true;
-        state.scores.ma.enabled = false;
-        state.scores.sci.enabled = false;
-      } else {
-        for (const s of EV.SUBJECTS) {
-          state.scores[s.key].enabled = true;
-        }
-      }
-      state.previewLeverageId = null;
-      syncUrl();
-      updateScoreDockUI();
-      renderAnalytics();
+      applyTrackPreset(btn.dataset.dockTrack);
     });
 
     // Mobile Collapsible Dock Toggle
@@ -5265,6 +6585,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       maxSlider.disabled = !entry.enabled;
       minSlider.value = String(entry.min);
       maxSlider.value = String(entry.max);
+      minSlider.setAttribute('aria-label', isSingle ? `${subj.name}級分` : `${subj.name}保守估分`);
 
       if (steppers && stepValMin && stepValMax) {
         stepValMin.textContent = entry.enabled ? String(entry.min) : '—';
@@ -5274,6 +6595,14 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           const delta = parseInt(btn.dataset.stepDelta, 10);
           const cur = bound === 'min' ? entry.min : entry.max;
           btn.disabled = !entry.enabled || (delta < 0 && cur <= 0) || (delta > 0 && cur >= 15);
+          if (bound === 'min') {
+            btn.setAttribute(
+              'aria-label',
+              isSingle
+                ? `${subj.name}級分${delta < 0 ? '減1' : '加1'}`
+                : `${subj.name}最小值${delta < 0 ? '減1' : '加1'}`
+            );
+          }
         });
       }
 
@@ -5298,7 +6627,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
       if (!entry.enabled) {
         readout.textContent = '未考';
-        badge.textContent = '未報考';
+        badge.textContent = '未考';
         badge.className = 'level-badge level-muted';
       } else {
         readout.textContent = EV.formatRangeNum(entry.min, entry.max);
@@ -5329,8 +6658,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     document.getElementById('socSumVal').textContent = sums.soc.complete ? `${sums.soc.label}/60` : '—';
 
     const mobSummaryParts = [];
-    if (sums.stem.complete) mobSummaryParts.push(`自然組 ${sums.stem.label}`);
-    if (sums.soc.complete) mobSummaryParts.push(`社會組 ${sums.soc.label}`);
+    if (sums.stem.complete) mobSummaryParts.push(`自然 ${sums.stem.label}`);
+    if (sums.soc.complete) mobSummaryParts.push(`社會 ${sums.soc.label}`);
     document.getElementById('mobileDockSummary').textContent = mobSummaryParts.length
       ? `調整學測級分（${mobSummaryParts.join(' · ')}）`
       : '調整學測級分';
@@ -5376,10 +6705,9 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       renderAnalytics();
     });
 
+    // Tapping ★ 志願夾 (n) opens the dedicated Wishlist modal
     document.getElementById('favFilterBtn').addEventListener('click', () => {
-      state.onlyFav = !state.onlyFav;
-      updateFilterControlsUI();
-      renderAnalytics();
+      openFavoritesModal();
     });
 
     document.getElementById('changes116FilterBtn').addEventListener('click', () => {
@@ -5390,6 +6718,13 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
     document.getElementById('lowCodingFilterBtn').addEventListener('click', () => {
       state.lowCoding = !state.lowCoding;
+      updateFilterControlsUI();
+      renderAnalytics();
+    });
+
+    document.getElementById('includeSpecialFilterBtn').addEventListener('click', () => {
+      state.includeSpecial = !state.includeSpecial;
+      syncUrl();
       updateFilterControlsUI();
       renderAnalytics();
     });
@@ -5441,12 +6776,30 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   }
 
   function updateFilterControlsUI() {
+    const isSingle = state.inputMode === 'single';
+    const rangeBtn = document.getElementById('statRangeBtn');
+    if (rangeBtn) {
+      rangeBtn.hidden = isSingle;
+    }
+
     document.querySelectorAll('#statusFilterGroup [data-status-filter]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.statusFilter === state.statusFilter);
+      const isActive = btn.dataset.statusFilter === state.statusFilter;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
     });
-    document.getElementById('favFilterBtn').classList.toggle('active', state.onlyFav);
-    document.getElementById('changes116FilterBtn').classList.toggle('active', state.onlyChanges116);
-    document.getElementById('lowCodingFilterBtn').classList.toggle('active', state.lowCoding);
+
+    const favBtn = document.getElementById('favFilterBtn');
+    favBtn.classList.toggle('active', state.onlyFav);
+    const chgBtn = document.getElementById('changes116FilterBtn');
+    chgBtn.classList.toggle('active', state.onlyChanges116);
+    chgBtn.setAttribute('aria-pressed', String(state.onlyChanges116));
+    const lowBtn = document.getElementById('lowCodingFilterBtn');
+    lowBtn.classList.toggle('active', state.lowCoding);
+    lowBtn.setAttribute('aria-pressed', String(state.lowCoding));
+    const spBtn = document.getElementById('includeSpecialFilterBtn');
+    spBtn.classList.toggle('active', state.includeSpecial);
+    spBtn.setAttribute('aria-pressed', String(state.includeSpecial));
+
     document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
 
     document.querySelectorAll('#regionControl [data-region]').forEach((btn) => {
@@ -5476,89 +6829,72 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       lowCoding: state.lowCoding,
       onlyChanges116: state.onlyChanges116,
       onlyFav: state.onlyFav,
+      includeSpecial: state.includeSpecial,
       favoriteIds: state.favoriteIds,
       search: state.search
     };
   }
 
-  function getActiveEvaluationBundle() {
-    const filterOpts = buildFilterOpts();
-    const leverageList = getCachedLeverageList();
-    const activePreview = state.previewLeverageId
-      ? leverageList.find((item) => item.id === state.previewLeverageId) || null
-      : null;
+  function renderStatusBar(schoolResults, anyEnabled) {
+    const isSingle = state.inputMode === 'single';
+    const rangeBtn = document.getElementById('statRangeBtn');
+    if (rangeBtn) rangeBtn.hidden = isSingle;
 
-    if (!activePreview) {
-      state.previewLeverageId = null;
-      const baseSchools = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, filterOpts);
-      return {
-        displaySchools: baseSchools.map((s) => ({ ...s, upgradeTag: null })),
-        leverageList,
-        activePreview: null
-      };
-    }
-
-    const baseSchools = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, filterOpts);
-    const simScores = EV.cloneState(state.scores);
-    simScores[activePreview.subjectKey].min = activePreview.toMin;
-    simScores[activePreview.subjectKey].max = activePreview.toMax;
-    const simSchools = EV.evaluateAllSchools(ALL_SCHOOLS, simScores, FIVE_STANDARDS, filterOpts);
-
-    const baseById = new Map(baseSchools.map((s) => [s.school.schoolId, s]));
-    const displaySchools = simSchools.map((sr) => {
-      const prev = baseById.get(sr.school.schoolId);
-      let upgradeTag = null;
-      if (prev) {
-        if (prev.viableCount === 0 && sr.viableCount > 0) {
-          upgradeTag = sr.safeCount > 0 ? '✨ 新保底' : '✨ 新解鎖';
-        } else if (prev.safeCount === 0 && sr.safeCount > 0) {
-          upgradeTag = '✨ 升保底';
-        } else if (sr.viableCount > prev.viableCount) {
-          upgradeTag = `+${sr.viableCount - prev.viableCount} 系`;
-        }
-      }
-      return { ...sr, upgradeTag };
-    });
-
-    return { displaySchools, leverageList, activePreview };
-  }
-
-  function renderStatusBar(schoolResults) {
     let safeTW = 0;
     let safeCN = 0;
     let rangeSchools = 0;
     let edgeSchools = 0;
     let lockedSchools = 0;
 
-    for (let i = 0; i < schoolResults.length; i++) {
-      const sr = schoolResults[i];
-      if (sr.bestStatus === 'SAFE') {
-        if (sr.school.region === 'TW') safeTW++;
-        else safeCN++;
-      } else if (sr.bestStatus === 'IN_RANGE') {
-        rangeSchools++;
-      } else if (sr.bestStatus === 'EDGE') {
-        edgeSchools++;
-      } else {
-        lockedSchools++;
+    if (anyEnabled) {
+      for (let i = 0; i < schoolResults.length; i++) {
+        const sr = schoolResults[i];
+        if (sr.bestStatus === 'SAFE') {
+          if (sr.school.region === 'TW') safeTW++;
+          else safeCN++;
+        } else if (sr.bestStatus === 'IN_RANGE') {
+          rangeSchools++;
+        } else if (sr.bestStatus === 'EDGE') {
+          edgeSchools++;
+        } else {
+          lockedSchools++;
+        }
       }
     }
 
-    document.getElementById('kpiSafeNum').textContent = String(safeTW + safeCN);
+    const safeTotal = safeTW + safeCN;
+    document.getElementById('kpiSafeNum').textContent = String(safeTotal);
     document.getElementById('kpiSafeSub').textContent =
-      state.region === 'ALL' ? `${safeTW}台·${safeCN}陸` : '';
+      anyEnabled && state.region === 'ALL' ? `${safeTW}台·${safeCN}陸` : '';
     document.getElementById('statSafeBtn').title = `保底可上學校：台灣 ${safeTW} 校 · 大陸 ${safeCN} 校`;
 
     document.getElementById('kpiRangeNum').textContent = String(rangeSchools);
     document.getElementById('kpiEdgeNum').textContent = String(edgeSchools);
     document.getElementById('kpiLockedNum').textContent = String(lockedSchools);
     document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
+
+    // Update mobile sticky bottom mini-bar live counts
+    const mrbEl = document.getElementById('mobileResultCounts');
+    if (mrbEl) {
+      if (!anyEnabled) {
+        mrbEl.innerHTML = `<span class="mrb-muted">請先勾選已考科目</span>`;
+      } else if (isSingle) {
+        mrbEl.innerHTML = `保底 <strong class="c-safe">${safeTotal}</strong><span class="mrb-dot">·</span>壓線 <strong class="c-edge">${edgeSchools}</strong><span class="mrb-unit">校</span>`;
+      } else {
+        mrbEl.innerHTML = `保底 <strong class="c-safe">${safeTotal}</strong><span class="mrb-dot">·</span>區間 <strong class="c-range">${rangeSchools}</strong><span class="mrb-dot">·</span>壓線 <strong class="c-edge">${edgeSchools}</strong>`;
+      }
+    }
   }
 
-  function renderLeverageStrip(leverageList, activePreview) {
+  function renderLeverageStrip(leverageList, anyEnabled) {
     const inlineEl = document.getElementById('leverageInlineChips');
     const gridEl = document.getElementById('radarGrid');
-    const bannerEl = document.getElementById('previewBannerWrap');
+
+    if (!anyEnabled) {
+      inlineEl.innerHTML = `<span class="lev-empty-inline">勾選已考科目後，系統將自動試算提分槓桿</span>`;
+      gridEl.innerHTML = `<div class="radar-empty">尚未勾選任何已考科目，請先於上方（或左側）勾選科目。</div>`;
+      return;
+    }
 
     const top2 = leverageList.slice(0, 2);
     if (top2.length === 0) {
@@ -5566,15 +6902,15 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     } else {
       inlineEl.innerHTML = top2
         .map((item) => {
-          const isActive = activePreview && activePreview.id === item.id;
           const labelPart =
             item.newSchoolsUnlocked > 0
-              ? `多解鎖 ${item.newSchoolsUnlocked} 校 · ${item.newProgramsUnlocked} 系`
-              : `多解鎖 ${item.newProgramsUnlocked} 系`;
+              ? `+${item.newSchoolsUnlocked}校 · +${item.newProgramsUnlocked}系`
+              : `+${item.newProgramsUnlocked}系`;
           return `
-            <button type="button" class="lev-chip ${isActive ? 'active' : ''}" data-leverage-id="${escapeHtml(item.id)}" title="點擊預覽 ${escapeHtml(item.subjectName)} ${item.fromLabel}→${item.toLabel} 效果">
-              <span>${escapeHtml(item.subjectShort)} +${item.delta}</span>
-              <span class="lev-chip-sub tabular">（${labelPart}）</span>
+            <button type="button" class="lev-chip" data-leverage-id="${escapeHtml(item.id)}" title="點擊立即套用 ${escapeHtml(item.subjectName)} ${item.fromLabel}→${item.toLabel}（可一鍵復原）">
+              <span class="lev-chip-main">${escapeHtml(item.subjectShort)} +${item.delta}</span>
+              <span class="lev-chip-sub tabular">${labelPart}</span>
+              <span class="lev-chip-apply" aria-hidden="true">套用</span>
             </button>
           `;
         })
@@ -5587,16 +6923,18 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     } else {
       gridEl.innerHTML = top4
         .map((item) => {
-          const isActive = activePreview && activePreview.id === item.id;
           const samples = item.upgradedSchools
             .slice(0, 3)
             .map(shortSchoolName)
             .join('、');
           return `
-            <button type="button" class="radar-card ${isActive ? 'active' : ''}" data-leverage-id="${escapeHtml(item.id)}">
+            <button type="button" class="radar-card" data-leverage-id="${escapeHtml(item.id)}" title="點擊立即套用此提分模擬（可復原）">
               <div class="radar-card-top">
                 <span class="radar-subj tabular">${escapeHtml(item.subjectName)} ${item.fromLabel}→${item.toLabel}</span>
-                <span class="radar-delta tabular">+${item.delta}</span>
+                <span class="radar-top-right">
+                  <span class="radar-delta tabular">+${item.delta}</span>
+                  <span class="radar-apply-cue">套用</span>
+                </span>
               </div>
               <div class="radar-metrics tabular">多解鎖 ${item.newSchoolsUnlocked} 校 · ${item.newProgramsUnlocked} 系${item.crossedLevel ? ` · ${escapeHtml(item.crossedLevel)}` : ''}</div>
               <div class="radar-preview-names" title="${escapeHtml(samples)}">${samples ? `${escapeHtml(samples)}${item.newSchoolsUnlocked > 3 ? '…' : ''}` : `+${item.newSafeCount}保底 / +${item.newInRangeCount}區間 / +${item.newEdgeCount}可衝`}</div>
@@ -5604,22 +6942,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           `;
         })
         .join('');
-    }
-
-    if (activePreview) {
-      bannerEl.innerHTML = `
-        <div class="preview-banner">
-          <div class="preview-banner-text tabular">
-            🚀 <strong>預覽中：</strong>${escapeHtml(activePreview.subjectName)} <strong>+${activePreview.delta}（${activePreview.fromLabel} → ${activePreview.toLabel}）</strong>，多解鎖 <strong>${activePreview.newSchoolsUnlocked} 校 · ${activePreview.newProgramsUnlocked} 系</strong>
-          </div>
-          <div class="preview-banner-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="applyPreviewBtn">套用</button>
-            <button type="button" class="btn btn-sm" id="exitPreviewBtn">結束預覽</button>
-          </div>
-        </div>
-      `;
-    } else {
-      bannerEl.innerHTML = '';
     }
   }
 
@@ -5679,22 +7001,19 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     return list;
   }
 
-  function getDeptMicroBadges(program, school) {
+  function getDeptMicroBadges(program, school, itemMeta) {
     const badges = [];
+    if (itemMeta && itemMeta.isSpecial && itemMeta.specialLabel) {
+      badges.push({ text: itemMeta.specialLabel, kind: 'special' });
+    }
     if (program.changes116) {
-      badges.push({ text: '116異動', isChange: true });
+      badges.push({ text: '116異動', kind: 'change' });
     }
     if (school.region === 'CN' && /免面試|無面試|不設面試/.test(school.interviewNote || '')) {
-      badges.push({ text: '免面試', isChange: false });
+      badges.push({ text: '免面試', kind: 'neutral' });
     }
     if (program.engListening) {
-      badges.push({ text: `英聽${program.engListening}`, isChange: false });
-    }
-    if (program.requiresApcs) {
-      badges.push({ text: 'APCS', isChange: false });
-    }
-    if (program.requiresSkillTest) {
-      badges.push({ text: '術科', isChange: false });
+      badges.push({ text: `英聽${program.engListening}`, kind: 'neutral' });
     }
     return badges.slice(0, 2);
   }
@@ -5705,47 +7024,82 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     return 'star-emerald';
   }
 
-  function renderDeptDrawer(program, ev, school) {
+  function renderCheckPill(c) {
+    let cls = 'fail';
+    let sym = '✗';
+    if (c.missing) {
+      cls = 'miss';
+      sym = '—';
+    } else if (c.minPassed) {
+      cls = 'ok';
+      sym = '✓';
+    } else if (c.maxPassed) {
+      cls = 'range';
+      sym = '◐';
+    }
+    const valPart = c.missing ? '未考' : c.compactVal;
+    return `<span class="gate-pill ${cls} tabular" title="${escapeHtml(c.label)}：${escapeHtml(c.reqText)}">${escapeHtml(c.shortKey)} ${sym}${escapeHtml(valPart)}/${escapeHtml(c.reqShort)}</span>`;
+  }
+
+  function renderDeptDrawer(program, ev, school, itemMeta) {
     const isTW = school.region === 'TW';
     const gradPower = program.gradPower !== undefined ? program.gradPower : school.gradPower;
     const competitionScore = program.competitionScore !== undefined ? program.competitionScore : school.competitionScore;
 
-    // Section 1: Compact Gate Quick-Check Pills (+ CN MOE Grades)
-    const gatePills = (ev.rangeChecks || []).map((c) => {
-      let cls = 'fail';
-      let sym = '✗';
-      if (c.missing) {
-        cls = 'miss';
-        sym = '—';
-      } else if (c.minPassed) {
-        cls = 'ok';
-        sym = '✓';
-      } else if (c.maxPassed) {
-        cls = 'range';
-        sym = '◐';
-      }
-      const valPart = c.missing ? '未考' : c.compactVal;
-      return `<span class="gate-pill ${cls} tabular" title="${escapeHtml(c.label)}：${escapeHtml(c.reqText)}">${escapeHtml(c.shortKey)} ${sym}${escapeHtml(valPart)}/${escapeHtml(c.reqShort)}</span>`;
-    });
+    // Section 1: Clearly labeled Gate Groups (檢定門檻 vs 去年篩選 vs 學科評估)
+    const checks = ev.rangeChecks || [];
+    const stdChecks = checks.filter((c) => c.type !== 'stage1');
+    const stage1Checks = checks.filter((c) => c.type === 'stage1');
 
+    const gateGroups = [];
+    if (stdChecks.length > 0) {
+      gateGroups.push(`
+        <div class="dept-gate-group">
+          <span class="dept-gate-label">${isTW ? '檢定門檻' : '申請門檻'}</span>
+          <div class="dept-gates-line">${stdChecks.map(renderCheckPill).join('')}</div>
+        </div>
+      `);
+    }
+    if (stage1Checks.length > 0) {
+      gateGroups.push(`
+        <div class="dept-gate-group">
+          <span class="dept-gate-label">去年篩選</span>
+          <div class="dept-gates-line">${stage1Checks.map(renderCheckPill).join('')}</div>
+        </div>
+      `);
+    }
     if (!isTW && program.moeGrades && program.moeGrades.length > 0) {
-      for (const g of program.moeGrades.slice(0, 4)) {
-        const isAPlus = /A\+/.test(g);
-        gatePills.push(`<span class="gate-pill ${isAPlus ? 'moe-aplus' : 'moe'}">${escapeHtml(g)}</span>`);
-      }
+      const moePills = program.moeGrades
+        .slice(0, 4)
+        .map((g) => {
+          const isAPlus = /A\+/.test(g);
+          return `<span class="gate-pill ${isAPlus ? 'moe-aplus' : 'moe'}" title="中國教育部學科評估等級：A+（前2%）、A（前2-5%）、A-（前5-10%）、B+（前10-20%）">${escapeHtml(g)}</span>`;
+        })
+        .join('');
+      gateGroups.push(`
+        <div class="dept-gate-group">
+          <span class="dept-gate-label" title="中國教育部學科評估等級：A+（前2%）、A（前2-5%）、B+（前10-20%）">學科評估</span>
+          <div class="dept-gates-line">${moePills}</div>
+        </div>
+      `);
     }
 
-    // Section 2: Rating & Concise Intro
-    const metaParts = [
-      `評分 ${program.strengthScore || school.schoolScore}/100`,
-      `${isTW ? '考研/推甄' : '保研'} ${renderStars(gradPower)}`,
-      `校內競爭 ${renderStars(competitionScore)}`,
-      `寫碼 ${program.codingIntensity || '中'}`
+    // Section 2: Rating & Concise Intro with helpful tooltips
+    const codingLabel =
+      program.codingIntensity === '低'
+        ? '少程式'
+        : `程式 ${program.codingIntensity || '中'}`;
+
+    const metaItems = [
+      `<span title="科系綜合評分（滿分 100，綜合師資、資源與出路）">評分 ${program.strengthScore || school.schoolScore}/100</span>`,
+      `<span title="${isTW ? '研究所推甄與考研升學優勢（滿分 5 星）' : '免試推薦攻讀研究所（保研）優勢（滿分 5 星）'}">${isTW ? '考研/推甄' : '保研'} ${renderStars(gradPower)}</span>`,
+      `<span title="校內同儕競爭與課業強度（星數越高越激烈）">校內競爭 ${renderStars(competitionScore)}</span>`,
+      `<span title="課程程式實作份量">${escapeHtml(codingLabel)}</span>`
     ];
-    if (isTW && program.quota) metaParts.push(`名額 ${program.quota}`);
-    if (program.engListening) metaParts.push(`英聽${program.engListening}`);
-    if (program.requiresApcs) metaParts.push('需APCS');
-    if (program.requiresSkillTest) metaParts.push('需術科');
+    if (isTW && program.quota) metaItems.push(`<span>名額 ${program.quota}</span>`);
+    if (program.engListening) metaItems.push(`<span>英聽 ${escapeHtml(program.engListening)}</span>`);
+    if (program.requiresApcs) metaItems.push(`<span>需 APCS</span>`);
+    if (program.requiresSkillTest) metaItems.push(`<span>需術科</span>`);
 
     const introParts = [];
     if (program.highlights) introParts.push(program.highlights);
@@ -5755,19 +7109,23 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       introParts.push(`面試：${school.interviewNote}`);
     }
 
-    // Section 3: Changes / Trap Warning (quiet colored lines ONLY, zero thick boxes!)
+    const specialLine =
+      itemMeta && itemMeta.excludedSpecial
+        ? `<div class="dept-note-special">此系組具特殊門檻（${escapeHtml(itemMeta.specialLabel)}），預設不計入校數；開啟上方「含 APCS／特殊組」可併入計算。</div>`
+        : '';
     const changeLine = program.changes116
-      ? `<div class="dept-note-change">🔄 116新制：${escapeHtml(program.changes116)}</div>`
+      ? `<div class="dept-note-change">116新制：${escapeHtml(program.changes116)}</div>`
       : '';
     const trapLine = program.trapWarning
-      ? `<div class="dept-note-warn">⚠️ 提醒：${escapeHtml(program.trapWarning)}</div>`
+      ? `<div class="dept-note-warn">提醒：${escapeHtml(program.trapWarning)}</div>`
       : '';
 
     return `
       <div class="dept-drawer">
-        ${gatePills.length ? `<div class="dept-gates-line">${gatePills.join('')}</div>` : ''}
-        <div class="dept-meta-line tabular">${escapeHtml(metaParts.join(' · '))}</div>
+        ${gateGroups.length ? `<div class="dept-gates-groups">${gateGroups.join('')}</div>` : ''}
+        <div class="dept-meta-line tabular">${metaItems.join(' · ')}</div>
         ${introParts.length ? `<div class="dept-intro-line">${escapeHtml(introParts.join('｜'))}</div>` : ''}
+        ${specialLine}
         ${changeLine}
         ${trapLine}
       </div>
@@ -5779,27 +7137,46 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     const isOpen = state.expandedDeptIds.has(program.id);
     const isFav = state.favoriteIds.has(program.id);
     const isNonViable = ev.status === 'LOCKED' || ev.status === 'MISSING';
-    const badges = getDeptMicroBadges(program, school);
+    const isSpecialMuted = Boolean(item.excludedSpecial);
+    const badges = getDeptMicroBadges(program, school, item);
     const badgesHtml = badges
-      .map((b) => `<span class="dept-micro-tag ${b.isChange ? 'is-change' : ''}">${escapeHtml(b.text)}</span>`)
+      .map((b) => {
+        const cls =
+          b.kind === 'change' ? 'is-change' : b.kind === 'special' ? 'is-special' : '';
+        return `<span class="dept-micro-tag ${cls}">${escapeHtml(b.text)}</span>`;
+      })
       .join('');
+
+    const rowClasses = [
+      'dept-row',
+      isNonViable ? 'is-nonviable' : '',
+      isSpecialMuted ? 'is-special-excluded' : ''
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const rowTitle = isSpecialMuted
+      ? `${ev.statusLabel}｜${ev.diagnosis}（特殊門檻組，預設不計入保底校數）`
+      : `${ev.statusLabel}｜${ev.diagnosis}`;
 
     return `
       <div class="dept-item ${isOpen ? 'dept-open' : ''}">
-        <div class="dept-row ${isNonViable ? 'is-nonviable' : ''}"
+        <div class="${rowClasses}"
              data-dept-toggle="${escapeHtml(program.id)}"
              data-school-id="${escapeHtml(school.schoolId)}"
              role="button"
              tabindex="0"
              aria-expanded="${isOpen ? 'true' : 'false'}"
-             title="${escapeHtml(ev.statusLabel)}｜${escapeHtml(ev.diagnosis)}">
+             title="${escapeHtml(rowTitle)}">
           <div class="dept-row-left">
             <span class="status-dot ${ev.status}" title="${escapeHtml(ev.statusLabel)}"></span>
-            <span class="dept-name">${escapeHtml(program.dept)}</span>
-            ${badgesHtml}
+            <div class="dept-name-group">
+              <span class="dept-name">${escapeHtml(program.dept)}</span>
+              ${badgesHtml ? `<span class="dept-badges-inline">${badgesHtml}</span>` : ''}
+            </div>
           </div>
           <div class="dept-row-right">
-            <span class="dept-score tabular">評 ${program.strengthScore || school.schoolScore}</span>
+            <span class="dept-score tabular" title="科系綜合評分（滿分 100）">評 ${program.strengthScore || school.schoolScore}</span>
             <button type="button"
                     class="btn-star ${isFav ? 'starred' : ''}"
                     data-star-id="${escapeHtml(program.id)}"
@@ -5809,7 +7186,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
             <span class="dept-chev" aria-hidden="true">▾</span>
           </div>
         </div>
-        ${isOpen ? renderDeptDrawer(program, ev, school) : ''}
+        ${isOpen ? renderDeptDrawer(program, ev, school, item) : ''}
       </div>
     `;
   }
@@ -5817,42 +7194,44 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   function renderSchoolDeptListInner(sr) {
     const school = sr.school;
     const schoolId = school.schoolId;
-    const localQuery = EV.normalizeSearchText((state.schoolDeptQueries[schoolId] || '').trim());
+    const rawLocalQuery = (state.schoolDeptQueries[schoolId] || '').trim();
 
     let list = sr.matchedPrograms;
-    if (localQuery) {
-      list = list.filter((item) => {
-        const hay = EV.normalizeSearchText(
-          `${item.program.dept} ${item.program.code || ''} ${(item.program.moeGrades || []).join(' ')}`
-        );
-        if (hay.includes(localQuery)) return true;
-        return (item.program.tags || []).some((t) => EV.normalizeSearchText(t) === localQuery);
-      });
+    if (rawLocalQuery) {
+      list = list.filter((item) => EV.matchesProgramSearch(item.program, rawLocalQuery));
     }
 
     if (list.length === 0) {
-      return `<div class="dept-empty-inline">本校沒有符合「${escapeHtml(state.schoolDeptQueries[schoolId])}」的科系</div>`;
+      return `<div class="dept-empty-inline">本校沒有符合「${escapeHtml(rawLocalQuery)}」的科系</div>`;
     }
 
-    const viableDepts = [];
+    const regularViable = [];
+    const specialViable = [];
     const nonViableDepts = [];
     for (let i = 0; i < list.length; i++) {
-      const st = list[i].eval.status;
+      const item = list[i];
+      const st = item.eval.status;
       if (st === 'SAFE' || st === 'IN_RANGE' || st === 'EDGE') {
-        viableDepts.push(list[i]);
+        if (item.excludedSpecial) specialViable.push(item);
+        else regularViable.push(item);
       } else {
-        nonViableDepts.push(list[i]);
+        nonViableDepts.push(item);
       }
     }
 
-    const showAllNonViable = state.showNonViableSchoolIds.has(schoolId) || Boolean(localQuery);
+    const showAllNonViable = state.showNonViableSchoolIds.has(schoolId) || Boolean(rawLocalQuery);
+    const hasViableAny = regularViable.length > 0 || specialViable.length > 0;
 
-    if (viableDepts.length > 0) {
-      let html = viableDepts.map((item) => renderDeptRowItem(item, school)).join('');
+    if (hasViableAny) {
+      let html = regularViable.map((item) => renderDeptRowItem(item, school)).join('');
+      if (specialViable.length > 0) {
+        html += `<div class="dept-section-divider">以下為需 APCS／術科／特殊門檻組別（預設不計入校數）</div>`;
+        html += specialViable.map((item) => renderDeptRowItem(item, school)).join('');
+      }
       if (nonViableDepts.length > 0) {
         if (showAllNonViable) {
           html += nonViableDepts.map((item) => renderDeptRowItem(item, school)).join('');
-          if (!localQuery) {
+          if (!rawLocalQuery) {
             html += `<button type="button" class="dept-more-btn" data-toggle-nonviable="${escapeHtml(schoolId)}">收合未達／未報考科系 ▲</button>`;
           }
         } else {
@@ -5864,7 +7243,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       // 0 viable depts: show top 8 closest automatically + expand button if more
       const visible = showAllNonViable ? nonViableDepts : nonViableDepts.slice(0, 8);
       let html = visible.map((item) => renderDeptRowItem(item, school)).join('');
-      if (nonViableDepts.length > 8 && !localQuery) {
+      if (nonViableDepts.length > 8 && !rawLocalQuery) {
         html += showAllNonViable
           ? `<button type="button" class="dept-more-btn" data-toggle-nonviable="${escapeHtml(schoolId)}">收合僅顯示前 8 接近科系 ▲</button>`
           : `<button type="button" class="dept-more-btn" data-toggle-nonviable="${escapeHtml(schoolId)}">顯示全部 ${nonViableDepts.length} 系 ▾</button>`;
@@ -5879,11 +7258,15 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
     const compCls = getCompStarClass(school.competitionScore);
     const metaExtras = isTW
-      ? `推甄 <span class="star-amber">${renderStars(school.gradPower)}</span> · 校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span>`
-      : `保研 <span class="star-amber">${renderStars(school.gradPower)}</span> · 校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span>${school.quota ? ` · 名額 ${escapeHtml(school.quota)}` : ''}${school.interviewNote ? ` · ${escapeHtml(school.interviewNote)}` : ''}`;
+      ? `<span title="研究所推甄與考研升學力（滿分 5 星）">推甄 <span class="star-amber">${renderStars(school.gradPower)}</span></span> · <span title="校內同儕競爭強度（星數越高越激烈）">校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span></span>`
+      : `<span title="大陸大學免試推薦攻讀碩士（保研）優勢（滿分 5 星）">保研 <span class="star-amber">${renderStars(school.gradPower)}</span></span> · <span title="校內同儕競爭強度（星數越高越捲）">校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span></span>${school.quota ? ` · 名額 ${escapeHtml(school.quota)}` : ''}${school.interviewNote ? ` · ${escapeHtml(school.interviewNote)}` : ''}`;
+
+    const legendText = isTW
+      ? '指標說明：校評／系評滿分 100 · 推甄＝研究所升學力 · 校內競爭星數越高越激烈'
+      : '指標說明：學科評估 A+/A/B+＝教育部強勢度 · 保研率＝免試讀研比例 · 校內競爭星數越高越捲';
 
     const trapLine = school.schoolTrap
-      ? `<div class="school-trap-line">⚠️ ${escapeHtml(school.schoolTrap)}</div>`
+      ? `<div class="school-trap-line">提醒：${escapeHtml(school.schoolTrap)}</div>`
       : '';
 
     const inlineSearchHtml =
@@ -5894,7 +7277,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
                    class="school-dept-filter-input"
                    data-school-dept-search="${escapeHtml(school.schoolId)}"
                    value="${escapeHtml(state.schoolDeptQueries[school.schoolId] || '')}"
-                   placeholder="篩選本校 ${sr.matchedPrograms.length} 個科系…"
+                   placeholder="篩選本校 ${sr.matchedPrograms.length} 個科系（支援簡稱如資工、電機）…"
                    autocomplete="off">
           </div>
         `
@@ -5907,6 +7290,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
             ${escapeHtml(school.summary || '')}
             <span class="school-meta-stars"> · ${metaExtras}</span>
           </div>
+          <div class="school-meta-legend">${legendText}</div>
           ${trapLine}
         </div>
         ${inlineSearchHtml}
@@ -5926,20 +7310,21 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     // Count chips: ONLY non-zero viable counts; or quiet muted summary if 0 viable
     const countChips = [];
     if (sr.safeCount > 0) {
-      countChips.push(`<span class="cnt-chip SAFE tabular">✅ 保底 ${sr.safeCount} 系</span>`);
+      countChips.push(`<span class="cnt-chip SAFE tabular"><span class="status-dot SAFE" aria-hidden="true"></span>保底 ${sr.safeCount} 系</span>`);
     }
     if (sr.inRangeCount > 0) {
-      countChips.push(`<span class="cnt-chip IN_RANGE tabular">🎯 區間 ${sr.inRangeCount} 系</span>`);
+      countChips.push(`<span class="cnt-chip IN_RANGE tabular"><span class="status-dot IN_RANGE" aria-hidden="true"></span>區間 ${sr.inRangeCount} 系</span>`);
     }
     if (sr.edgeCount > 0) {
-      countChips.push(`<span class="cnt-chip EDGE tabular">⚡ 可衝 ${sr.edgeCount} 系</span>`);
+      countChips.push(`<span class="cnt-chip EDGE tabular"><span class="status-dot EDGE" aria-hidden="true"></span>可衝 ${sr.edgeCount} 系</span>`);
     }
     if (countChips.length === 0) {
       const unit = school.region === 'TW' ? '系' : '組';
       if (sr.bestStatus === 'MISSING') {
-        countChips.push(`<span class="cnt-muted tabular">⚪ 未報考採計科 · 共 ${sr.totalMatched} ${unit}</span>`);
+        countChips.push(`<span class="cnt-muted tabular">未報考採計科 · 共 ${sr.totalMatched} ${unit}</span>`);
       } else {
-        countChips.push(`<span class="cnt-muted tabular">🔒 尚未達標 · 共 ${sr.totalMatched} ${unit}</span>`);
+        const spHint = sr.specialExcludedCount > 0 ? `（另含 ${sr.specialExcludedCount} 特殊組）` : '';
+        countChips.push(`<span class="cnt-muted tabular">尚未達標 · 共 ${sr.totalMatched} ${unit}${spHint}</span>`);
       }
     }
     if (sr.favCount > 0) {
@@ -5955,11 +7340,11 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
     const metricTitle =
       school.region === 'TW'
-        ? `綜合校評 ${school.schoolScore}/100`
-        : `綜合校評 ${school.schoolScore}/100 · 保研率 ${school.baoyanRate || '—'}`;
+        ? `綜合校評 ${school.schoolScore}/100（綜合校譽、師資與資源評分）`
+        : `綜合校評 ${school.schoolScore}/100 · 保研率 ${school.baoyanRate || '—'}（免試推薦攻讀碩士比例）`;
 
     return `
-      <article class="school-card status-${sr.bestStatus} ${isExpanded ? 'expanded' : ''} ${sr.upgradeTag ? 'newly-unlocked' : ''}"
+      <article class="school-card status-${sr.bestStatus} ${isExpanded ? 'expanded' : ''}"
                data-school-card="${escapeHtml(schoolId)}">
         <div class="school-card-head"
              data-school-toggle="${escapeHtml(schoolId)}"
@@ -5974,7 +7359,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
               <span class="school-city">· ${escapeHtml(school.city)}</span>
             </div>
             <div class="school-head-right">
-              ${sr.upgradeTag ? `<span class="upgrade-pill tabular">${escapeHtml(sr.upgradeTag)}</span>` : ''}
               <span class="school-chevron" aria-hidden="true">▾</span>
             </div>
           </div>
@@ -5990,7 +7374,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     `;
   }
 
-  function renderSchoolsGrid(sortedSchools) {
+  function renderResultsMeta(sortedSchools) {
     const metaEl = document.getElementById('resultsMeta');
     const hasFilter =
       state.statusFilter !== 'ALL' ||
@@ -6005,6 +7389,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     const matchedDeptTotal = sortedSchools.reduce((sum, s) => sum + s.totalMatched, 0);
     const viableSchoolTotal = sortedSchools.filter((s) => s.viableCount > 0).length;
     const expandedCount = state.expandedSchoolIds.size;
+    const isSingle = state.inputMode === 'single';
 
     const rightBtns = [];
     if (expandedCount > 0) {
@@ -6017,29 +7402,51 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     const legendHtml = `
       <span class="dot-legend" aria-label="燈號顏色說明">
         <span class="dot-legend-item"><span class="status-dot SAFE"></span>保底</span>
-        <span class="dot-legend-item"><span class="status-dot IN_RANGE"></span>區間達標</span>
-        <span class="dot-legend-item"><span class="status-dot EDGE"></span>壓線可衝</span>
+        ${isSingle ? '' : '<span class="dot-legend-item"><span class="status-dot IN_RANGE"></span>區間</span>'}
+        <span class="dot-legend-item"><span class="status-dot EDGE"></span>壓線</span>
         <span class="dot-legend-item"><span class="status-dot LOCKED"></span>未達</span>
-        <span class="dot-legend-item"><span class="status-dot MISSING"></span>未考採計科</span>
+        <span class="dot-legend-item"><span class="status-dot MISSING"></span>未考</span>
       </span>
     `;
 
     metaEl.innerHTML = `
-      <span class="tabular">顯示 <strong>${sortedSchools.length}</strong> / ${ALL_SCHOOLS.length} 所大學（可上 <strong>${viableSchoolTotal}</strong> 校 · 涵蓋 ${matchedDeptTotal.toLocaleString()} 系組）</span>
+      <span class="tabular">顯示 <strong>${sortedSchools.length}</strong> / ${ALL_SCHOOLS.length} 校（可上 <strong>${viableSchoolTotal}</strong> 校 · ${matchedDeptTotal.toLocaleString()} 系組）</span>
       <div class="meta-right-group">
         ${legendHtml}
         ${rightBtns.length ? `<div class="meta-actions">${rightBtns.join('')}</div>` : ''}
       </div>
     `;
+  }
 
+  function renderSchoolsGrid(sortedSchools, anyEnabled) {
+    const metaEl = document.getElementById('resultsMeta');
+    const gridEl = document.getElementById('schoolsGrid');
+
+    if (!anyEnabled) {
+      metaEl.innerHTML = `<span class="tabular">尚未勾選已考科目</span>`;
+      lastRenderedMap = new Map();
+      gridEl.innerHTML = `
+        <div class="empty-state">
+          <h3>請至少勾選一科已考科目</h3>
+          <p>請在上方（或左側）級分設定區勾選你報考的學測科目，或直接點選下方常見考科組合快速開始模擬。</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-empty-track="stem">載入自然組</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-empty-track="soc">載入社會組</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-empty-track="all">載入全 6 科</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    renderResultsMeta(sortedSchools);
     lastRenderedMap = new Map(sortedSchools.map((sr) => [sr.school.schoolId, sr]));
 
-    const gridEl = document.getElementById('schoolsGrid');
     if (sortedSchools.length === 0) {
       gridEl.innerHTML = `
         <div class="empty-state">
           <h3>沒有符合目前篩選條件的大學</h3>
-          <p>可嘗試清除搜尋關鍵字、關閉上方狀態／志願夾／116異動篩選，或調整左側學測估分區間。</p>
+          <p>可嘗試清除搜尋關鍵字、關閉上方狀態／志願夾／116異動篩選，或調整學測估分區間。</p>
           <button type="button" class="btn btn-primary btn-sm" id="emptyResetFiltersBtn">重設全部篩選</button>
         </div>
       `;
@@ -6057,7 +7464,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       renderAnalytics();
       return;
     }
-    // Recompute favCount on cached sr in case star toggled
     let favCnt = 0;
     for (let i = 0; i < sr.matchedPrograms.length; i++) {
       if (state.favoriteIds.has(sr.matchedPrograms[i].program.id)) favCnt++;
@@ -6077,36 +7483,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       if (nextListEl) nextListEl.scrollTop = prevScroll;
     }
 
-    // Update meta collapse-all button count without full grid re-render
-    const expandedCount = state.expandedSchoolIds.size;
-    const collapseBtn = document.getElementById('collapseAllBtn');
-    if (expandedCount > 0 && collapseBtn) {
-      collapseBtn.textContent = `全部收合 (${expandedCount})`;
-    } else if ((expandedCount > 0 && !collapseBtn) || (expandedCount === 0 && collapseBtn)) {
-      const currentList = [...lastRenderedMap.values()];
-      const matchedDeptTotal = currentList.reduce((sum, s) => sum + s.totalMatched, 0);
-      const viableSchoolTotal = currentList.filter((s) => s.viableCount > 0).length;
-      const hasFilter =
-        state.statusFilter !== 'ALL' ||
-        state.onlyFav ||
-        state.onlyChanges116 ||
-        state.lowCoding ||
-        state.region !== 'ALL' ||
-        state.track !== 'ALL' ||
-        state.selectedTags.size > 0 ||
-        Boolean(state.search);
-      const rightBtns = [];
-      if (expandedCount > 0) {
-        rightBtns.push(`<button type="button" class="meta-link-btn" id="collapseAllBtn">全部收合 (${expandedCount})</button>`);
-      }
-      if (hasFilter) {
-        rightBtns.push(`<button type="button" class="meta-link-btn" id="clearFiltersBtn">清除篩選</button>`);
-      }
-      document.getElementById('resultsMeta').innerHTML = `
-        <span class="tabular">顯示 <strong>${currentList.length}</strong> / ${ALL_SCHOOLS.length} 所大學（可上 <strong>${viableSchoolTotal}</strong> 校 · 涵蓋 ${matchedDeptTotal.toLocaleString()} 系組）${expandedCount === 0 ? ' · 點擊大學展開具體科系' : ''}</span>
-        <div class="meta-actions">${rightBtns.join('')}</div>
-      `;
-    }
+    renderResultsMeta([...lastRenderedMap.values()]);
   }
 
   function clearFilters() {
@@ -6125,17 +7502,150 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   }
 
   function renderAnalytics() {
-    const { displaySchools, leverageList, activePreview } = getActiveEvaluationBundle();
-    renderStatusBar(displaySchools);
-    renderLeverageStrip(leverageList, activePreview);
+    const anyEnabled = hasAnyEnabledSubject(state.scores);
+    const filterOpts = buildFilterOpts();
+    const displaySchools = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, filterOpts);
+    const leverageList = getCachedLeverageList();
+
+    renderStatusBar(displaySchools, anyEnabled);
+    renderLeverageStrip(leverageList, anyEnabled);
     const sorted = filterAndSortSchools(displaySchools);
-    renderSchoolsGrid(sorted);
+    renderSchoolsGrid(sorted, anyEnabled);
+  }
+
+  // Dedicated Wishlist / Favorites Modal
+  function renderFavoritesModalContent() {
+    const titleEl = document.getElementById('favoritesModalTitle');
+    const bodyEl = document.getElementById('favoritesModalBody');
+    const toggleBtn = document.getElementById('favModalToggleFilterBtn');
+    const clearBtn = document.getElementById('favModalClearAllBtn');
+
+    const allEvaluated = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, {
+      favoriteIds: state.favoriteIds,
+      includeSpecial: state.includeSpecial
+    });
+
+    const favItems = [];
+    if (state.favoriteIds.size > 0) {
+      for (const sr of allEvaluated) {
+        for (const mp of sr.matchedPrograms) {
+          if (state.favoriteIds.has(mp.program.id)) {
+            favItems.push({
+              school: sr.school,
+              program: mp.program,
+              eval: mp.eval,
+              isSpecial: mp.isSpecial,
+              specialLabel: mp.specialLabel,
+              excludedSpecial: mp.excludedSpecial
+            });
+          }
+        }
+      }
+    }
+
+    favItems.sort((a, b) => {
+      const sDiff = EV.STATUS_SORT_RANK[a.eval.status] - EV.STATUS_SORT_RANK[b.eval.status];
+      if (sDiff !== 0) return sDiff;
+      return (a.school.crossRank || 999) - (b.school.crossRank || 999);
+    });
+
+    titleEl.textContent = `★ 我的志願夾 (${favItems.length})`;
+    clearBtn.hidden = favItems.length === 0;
+    toggleBtn.hidden = favItems.length === 0 && !state.onlyFav;
+    toggleBtn.textContent = state.onlyFav ? '取消只看志願（顯示全部）' : '在主畫面只看志願學校';
+
+    if (favItems.length === 0) {
+      bodyEl.innerHTML = `
+        <div class="fav-empty-state">
+          <div class="fav-empty-star" aria-hidden="true">☆</div>
+          <h4>志願夾目前是空的</h4>
+          <p>展開任一所大學後，點擊科系右側的 <strong>☆</strong> 即可收藏至此集中追蹤落點狀態。</p>
+        </div>
+      `;
+      return;
+    }
+
+    bodyEl.innerHTML = `
+      <div class="fav-list">
+        ${favItems
+          .map((item) => {
+            const { school, program, eval: ev } = item;
+            const spTag =
+              item.isSpecial && item.specialLabel
+                ? `<span class="dept-micro-tag is-special">${escapeHtml(item.specialLabel)}</span>`
+                : '';
+            return `
+              <div class="fav-item">
+                <button type="button"
+                        class="fav-item-main"
+                        data-fav-jump-school="${escapeHtml(school.schoolId)}"
+                        data-fav-jump-dept="${escapeHtml(program.id)}">
+                  <div class="fav-item-top">
+                    <span class="fav-status-pill ${ev.status}">
+                      <span class="status-dot ${ev.status}" aria-hidden="true"></span>
+                      ${escapeHtml(ev.statusLabel)}
+                    </span>
+                    <span class="fav-school-name">${escapeHtml(school.name)}</span>
+                    <span class="rank-pill tabular">#${school.crossRank}</span>
+                    ${spTag}
+                  </div>
+                  <div class="fav-dept-name">${escapeHtml(program.dept)}</div>
+                  <div class="fav-diag tabular">${escapeHtml(ev.diagnosis)}</div>
+                </button>
+                <button type="button"
+                        class="fav-remove-btn"
+                        data-fav-remove="${escapeHtml(program.id)}"
+                        data-fav-school="${escapeHtml(school.schoolId)}"
+                        aria-label="移出志願夾"
+                        title="移出志願夾">×</button>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function openFavoritesModal() {
+    renderFavoritesModalContent();
+    openModal('favoritesModal');
+  }
+
+  // Data Basis & 115 Five-Standards Info Modal
+  function openDataBasisModal() {
+    const wrap = document.getElementById('dataBasisTableWrap');
+    if (wrap && !wrap.dataset.mounted) {
+      const levels = EV.LEVEL_ORDER;
+      const rows = EV.SUBJECTS.map((s) => {
+        const std = FIVE_STANDARDS[s.key] || {};
+        return `
+          <tr>
+            <th>${escapeHtml(s.name)}</th>
+            ${levels.map((lvl) => `<td class="tabular">${std[lvl] !== undefined ? std[lvl] : '—'}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+      wrap.innerHTML = `
+        <table class="standards-table">
+          <thead>
+            <tr>
+              <th>科目</th>
+              ${levels.map((lvl) => `<th>${escapeHtml(lvl)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      wrap.dataset.mounted = '1';
+    }
+    openModal('dataBasisModal');
   }
 
   // School-First Report Card Modal
   function openReportModal() {
     const baseSchools = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, {
-      favoriteIds: state.favoriteIds
+      favoriteIds: state.favoriteIds,
+      includeSpecial: state.includeSpecial
     });
     const leverageList = getCachedLeverageList();
     const sums = EV.computeSums(state.scores);
@@ -6168,20 +7678,20 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           .slice(0, 4)
           .map(
             (r) =>
-              `<li><strong>${escapeHtml(r.school.name)}</strong> <span style="color: var(--ink-muted);" class="tabular">（可上 ${r.viableCount} 系）</span></li>`
+              `<li><strong>${escapeHtml(r.school.name)}</strong> <span class="poster-list-cnt tabular">（可上 ${r.viableCount} 系）</span></li>`
           )
           .join('')
-      : '<li style="color: var(--ink-muted);">目前尚無可進校系</li>';
+      : '<li class="poster-list-cnt">目前尚無可進校系</li>';
 
     const topCnHtml = cnViable.length
       ? cnViable
           .slice(0, 4)
           .map(
             (r) =>
-              `<li><strong>${escapeHtml(r.school.name)}</strong> <span style="color: var(--ink-muted);" class="tabular">（可上 ${r.viableCount} 組）</span></li>`
+              `<li><strong>${escapeHtml(r.school.name)}</strong> <span class="poster-list-cnt tabular">（可上 ${r.viableCount} 組）</span></li>`
           )
           .join('')
-      : '<li style="color: var(--ink-muted);">目前尚無可進高校</li>';
+      : '<li class="poster-list-cnt">目前尚無可進高校</li>';
 
     const favItems = [];
     if (state.favoriteIds.size > 0) {
@@ -6204,7 +7714,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
                 .slice(0, 8)
                 .map(
                   (x) =>
-                    `<span class="poster-fav-chip">${x.eval.badgeIcon} ${escapeHtml(shortSchoolName(x.school))} ${escapeHtml(x.program.dept)}</span>`
+                    `<span class="poster-fav-chip"><span class="status-dot ${x.eval.status}" aria-hidden="true"></span>${escapeHtml(shortSchoolName(x.school))} ${escapeHtml(x.program.dept)}</span>`
                 )
                 .join('')}
               ${favItems.length > 8 ? `<span class="poster-fav-chip">+${favItems.length - 8} 系</span>` : ''}
@@ -6215,10 +7725,12 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
     const topLev = leverageList[0];
     let levHtml =
-      '<strong>🚀 策略建議：</strong>目前單科再加 1～2 級分已無額外門檻變化，建議聚焦目標校系二階筆試、備審資料或大陸高校面試！';
-    if (topLev) {
+      '<strong>策略建議：</strong>目前單科再加 1～2 級分已無額外門檻變化，建議聚焦目標校系二階筆試、備審資料或大陸高校面試。';
+    if (!hasAnyEnabledSubject(state.scores)) {
+      levHtml = '<strong>提示：</strong>請先勾選已考科目以產生提分槓桿建議。';
+    } else if (topLev) {
       const sampleStr = topLev.upgradedSchools.slice(0, 4).map(shortSchoolName).join('、');
-      levHtml = `<strong>🚀 #1 最強提分槓桿建議：</strong>衝刺 <strong>${escapeHtml(topLev.subjectName)} +${topLev.delta} 級分（${topLev.fromLabel} → ${topLev.toLabel}${topLev.crossedLevel ? `，${escapeHtml(topLev.crossedLevel)}` : ''}）</strong>，多解鎖 <strong>${topLev.newSchoolsUnlocked} 校 · ${topLev.newProgramsUnlocked} 系</strong>${sampleStr ? `（含 ${escapeHtml(sampleStr)} 等）` : ''}。`;
+      levHtml = `<strong>#1 最強提分槓桿：</strong>衝刺 <strong>${escapeHtml(topLev.subjectName)} +${topLev.delta} 級分（${topLev.fromLabel} → ${topLev.toLabel}${topLev.crossedLevel ? `，${escapeHtml(topLev.crossedLevel)}` : ''}）</strong>，多解鎖 <strong>${topLev.newSchoolsUnlocked} 校 · ${topLev.newProgramsUnlocked} 系</strong>${sampleStr ? `（含 ${escapeHtml(sampleStr)} 等）` : ''}。`;
     }
 
     const sumSummary = [
@@ -6232,7 +7744,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       <div class="report-poster">
         <div class="poster-hero">
           <div>
-            <h3 class="poster-title">116 學測分數查詢・兩岸落點戰報</h3>
+            <h3 class="poster-title">116 學測・兩岸落點戰報</h3>
             <p class="poster-sub tabular">${escapeHtml(sumSummary || `台灣 66 校 × 大陸 60 校（${TOTAL_PROGRAM_COUNT.toLocaleString()} 系組）`)}</p>
           </div>
           <span class="poster-year-badge">116簡章 · 115五標</span>
@@ -6241,21 +7753,21 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
           <div class="poster-scores">${scoreCellsHtml}</div>
           <div class="poster-kpis">
             <div class="poster-kpi">
-              <span class="poster-kpi-label">🇹🇼 台灣可上</span>
+              <span class="poster-kpi-label">台灣可上</span>
               <span class="tabular"><strong class="poster-kpi-val">${twViable.length} 校</strong> <span class="poster-kpi-sub">(${twViableDepts} 系)</span></span>
             </div>
             <div class="poster-kpi">
-              <span class="poster-kpi-label">🇨🇳 大陸可上</span>
+              <span class="poster-kpi-label">大陸可上</span>
               <span class="tabular"><strong class="poster-kpi-val">${cnViable.length} 校</strong> <span class="poster-kpi-sub">(${cnViableDepts} 組)</span></span>
             </div>
           </div>
           <div class="poster-lists">
             <div class="poster-list-box">
-              <h4>🇹🇼 台灣解鎖 Top 4 大學</h4>
+              <h4>台灣解鎖 Top 4 大學</h4>
               <ul>${topTwHtml}</ul>
             </div>
             <div class="poster-list-box">
-              <h4>🇨🇳 大陸解鎖 Top 4 高校</h4>
+              <h4>大陸解鎖 Top 4 高校</h4>
               <ul>${topCnHtml}</ul>
             </div>
           </div>
@@ -6265,13 +7777,27 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       </div>
     `;
 
-    document.getElementById('reportModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    openModal('reportModal');
   }
 
-  function closeReportModal() {
-    document.getElementById('reportModal').classList.remove('open');
-    document.body.style.overflow = '';
+  function initMobileResultBarObserver() {
+    const bar = document.getElementById('mobileResultBar');
+    const target = document.getElementById('resultsSection');
+    if (!bar || !target) return;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          // Show sticky bar only when the results section is still below the viewport
+          const resultsBelowViewport = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+          bar.classList.toggle('is-hidden', !resultsBelowViewport);
+        },
+        { rootMargin: '0px 0px -100px 0px', threshold: 0 }
+      );
+      obs.observe(target);
+    }
   }
 
   function bindGlobalEvents() {
@@ -6280,53 +7806,185 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     });
 
     document.getElementById('openReportBtn').addEventListener('click', openReportModal);
+    document.getElementById('dataBasisBtn').addEventListener('click', openDataBasisModal);
 
     document.getElementById('shareLinkBtn').addEventListener('click', () => {
       syncUrl();
-      copyText(getShareUrl(), '已複製專屬落點模擬連結！');
+      copyText(getShareUrl(), '已複製分享連結');
     });
 
     document.getElementById('resetScoresBtn').addEventListener('click', () => {
+      const prevScores = EV.cloneState(state.scores);
+      const prevMode = state.inputMode;
+      const prevSpreads = JSON.parse(JSON.stringify(state.savedSpreads));
+
       state.scores = EV.cloneState(EV.DEFAULT_RANGE_STATE);
       state.inputMode = 'range';
       state.savedSpreads = {};
-      state.previewLeverageId = null;
       syncUrl();
       updateScoreDockUI();
+      updateFilterControlsUI();
       renderAnalytics();
-      showToast('已重設為預設估分區間');
+      showToast('已重設為預設估分區間', {
+        undoFn: () => {
+          state.scores = prevScores;
+          state.inputMode = prevMode;
+          state.savedSpreads = prevSpreads;
+          syncUrl();
+          updateScoreDockUI();
+          updateFilterControlsUI();
+          renderAnalytics();
+          showToast('已復原先前級分');
+        }
+      });
     });
 
-    // Leverage chip / drawer card click -> preview mode
+    // Mobile sticky mini-bar jump button
+    document.getElementById('mobileJumpResultsBtn').addEventListener('click', () => {
+      const target = document.getElementById('statusBar') || document.getElementById('resultsSection');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // Leverage chip / drawer card click -> apply immediately with Undo toast!
     document.getElementById('leverageStrip').addEventListener('click', (e) => {
       const chip = e.target.closest('[data-leverage-id]');
       if (!chip) return;
       const id = chip.dataset.leverageId;
-      state.previewLeverageId = state.previewLeverageId === id ? null : id;
-      renderAnalytics();
-    });
+      const leverageList = getCachedLeverageList();
+      const item = leverageList.find((x) => x.id === id);
+      if (!item) return;
 
-    document.getElementById('previewBannerWrap').addEventListener('click', (e) => {
-      if (e.target.closest('#applyPreviewBtn')) {
-        const leverageList = getCachedLeverageList();
-        const item = leverageList.find((x) => x.id === state.previewLeverageId);
-        if (item) {
-          state.scores[item.subjectKey].min = item.toMin;
-          state.scores[item.subjectKey].max = item.toMax;
-          state.previewLeverageId = null;
+      const snapshot = {
+        scores: EV.cloneState(state.scores),
+        inputMode: state.inputMode,
+        savedSpreads: JSON.parse(JSON.stringify(state.savedSpreads))
+      };
+
+      state.scores[item.subjectKey].min = item.toMin;
+      state.scores[item.subjectKey].max = item.toMax;
+      syncUrl();
+      updateScoreDockUI();
+      renderAnalytics();
+
+      showToast(`已套用 ${item.subjectName} +${item.delta}（${item.toLabel}）`, {
+        undoFn: () => {
+          state.scores = snapshot.scores;
+          state.inputMode = snapshot.inputMode;
+          state.savedSpreads = snapshot.savedSpreads;
           syncUrl();
           updateScoreDockUI();
+          updateFilterControlsUI();
           renderAnalytics();
-          showToast(`已套用：${item.subjectName} 調升至 ${item.toLabel} 級分！`);
+          showToast('已復原先前級分');
         }
-      } else if (e.target.closest('#exitPreviewBtn')) {
-        state.previewLeverageId = null;
-        renderAnalytics();
+      });
+    });
+
+    // Toast Undo button handler
+    document.getElementById('toast').addEventListener('click', (e) => {
+      if (e.target.closest('[data-toast-undo]') && typeof lastUndoAction === 'function') {
+        const fn = lastUndoAction;
+        lastUndoAction = null;
+        clearTimeout(toastTimer);
+        document.getElementById('toast').classList.remove('show');
+        fn();
       }
+    });
+
+    // Favorites modal interactions
+    document.getElementById('favoritesModalBody').addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('[data-fav-remove]');
+      if (removeBtn) {
+        const progId = removeBtn.dataset.favRemove;
+        const schoolId = removeBtn.dataset.favSchool;
+        state.favoriteIds.delete(progId);
+        if (state.favoriteIds.size === 0 && state.onlyFav) {
+          state.onlyFav = false;
+          updateFilterControlsUI();
+        }
+        saveFavorites(state.favoriteIds);
+        document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
+        renderFavoritesModalContent();
+        if (state.onlyFav || state.favoriteIds.size === 0) {
+          renderAnalytics();
+        } else {
+          patchSingleSchoolCard(schoolId);
+        }
+        showToast('已移出志願夾');
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-fav-jump-school]');
+      if (jumpBtn) {
+        const schoolId = jumpBtn.dataset.favJumpSchool;
+        const deptId = jumpBtn.dataset.favJumpDept;
+        closeAllModals();
+
+        // If school is hidden by active filters, clear filters so the jump always lands cleanly
+        if (!lastRenderedMap.has(schoolId)) {
+          state.statusFilter = 'ALL';
+          state.onlyChanges116 = false;
+          state.lowCoding = false;
+          state.region = 'ALL';
+          state.track = 'ALL';
+          state.selectedTags.clear();
+          state.search = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('searchClear').style.display = 'none';
+          updateFilterControlsUI();
+        }
+
+        state.expandedSchoolIds.add(schoolId);
+        state.expandedDeptIds.add(deptId);
+        state.showNonViableSchoolIds.add(schoolId);
+        renderAnalytics();
+
+        requestAnimationFrame(() => {
+          const card = document.querySelector(`[data-school-card="${schoolId}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    });
+
+    document.getElementById('favModalToggleFilterBtn').addEventListener('click', () => {
+      state.onlyFav = !state.onlyFav;
+      closeAllModals();
+      updateFilterControlsUI();
+      renderAnalytics();
+      const target = document.getElementById('statusBar');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('favModalClearAllBtn').addEventListener('click', () => {
+      const prevFavs = new Set(state.favoriteIds);
+      state.favoriteIds.clear();
+      state.onlyFav = false;
+      saveFavorites(state.favoriteIds);
+      updateFilterControlsUI();
+      renderFavoritesModalContent();
+      renderAnalytics();
+      showToast('已清空志願夾', {
+        undoFn: () => {
+          state.favoriteIds = prevFavs;
+          saveFavorites(state.favoriteIds);
+          updateFilterControlsUI();
+          renderAnalytics();
+          showToast('已復原志願夾');
+        }
+      });
     });
 
     // Meta / empty buttons
     document.addEventListener('click', (e) => {
+      const emptyTrackBtn = e.target.closest('[data-empty-track]');
+      if (emptyTrackBtn) {
+        applyTrackPreset(emptyTrackBtn.dataset.emptyTrack);
+        return;
+      }
       if (e.target.closest('#clearFiltersBtn') || e.target.closest('#emptyResetFiltersBtn')) {
         clearFilters();
       } else if (e.target.closest('#collapseAllBtn')) {
@@ -6348,14 +8006,18 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         const schoolId = starBtn.dataset.schoolId;
         if (state.favoriteIds.has(progId)) {
           state.favoriteIds.delete(progId);
+          if (state.favoriteIds.size === 0 && state.onlyFav) {
+            state.onlyFav = false;
+            updateFilterControlsUI();
+          }
           showToast('已移出志願夾');
         } else {
           state.favoriteIds.add(progId);
-          showToast('已收藏至 ★ 志願夾');
+          showToast('已加入 ★ 志願夾');
         }
         saveFavorites(state.favoriteIds);
         document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
-        if (state.onlyFav) {
+        if (state.onlyFav || state.favoriteIds.size === 0) {
           renderAnalytics();
         } else {
           patchSingleSchoolCard(schoolId);
@@ -6445,7 +8107,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     // Report modal actions
     document.getElementById('copyReportTextBtn').addEventListener('click', () => {
       const baseSchools = EV.evaluateAllSchools(ALL_SCHOOLS, state.scores, FIVE_STANDARDS, {
-        favoriteIds: state.favoriteIds
+        favoriteIds: state.favoriteIds,
+        includeSpecial: state.includeSpecial
       });
       const leverageList = getCachedLeverageList();
       const text = EV.buildReportText(
@@ -6456,21 +8119,22 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         getShareUrl(),
         state.favoriteIds
       );
-      copyText(text, '已複製純文字戰報，可直接貼至 Line／IG／微信！');
+      copyText(text, '已複製純文字戰報，可直接貼至 Line／IG／微信');
     });
 
     document.getElementById('copyReportLinkBtn').addEventListener('click', () => {
       syncUrl();
-      copyText(getShareUrl(), '已複製專屬模擬連結！');
+      copyText(getShareUrl(), '已複製分享連結');
     });
 
+    // Modal backdrop & close buttons & Escape
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-close-modal]') || e.target.classList.contains('modal-backdrop')) {
-        closeReportModal();
+        closeAllModals();
       }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeReportModal();
+      if (e.key === 'Escape') closeAllModals();
     });
   }
 
@@ -6486,6 +8150,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     updateScoreDockUI();
     updateFilterControlsUI();
     renderAnalytics();
+    initMobileResultBarObserver();
   }
 
   if (document.readyState === 'loading') {
