@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2520,21 +2520,34 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   ];
 
   const DEFAULT_RANGE_STATE = {
-    zh: { enabled: true, min: 12, max: 13 },
-    en: { enabled: true, min: 8, max: 10 },
-    ma: { enabled: true, min: 13, max: 14 },
-    mb: { enabled: false, min: 10, max: 12 },
-    sci: { enabled: true, min: 13, max: 14 },
-    soc: { enabled: false, min: 11, max: 13 }
+    zh: { enabled: true, min: 10, max: 13 },
+    en: { enabled: true, min: 8, max: 13 },
+    ma: { enabled: true, min: 8, max: 12 },
+    mb: { enabled: true, min: 5, max: 11 },
+    sci: { enabled: true, min: 9, max: 13 },
+    soc: { enabled: true, min: 10, max: 13 }
   };
 
   // Exported for automated verification (verify.mjs); NOT rendered in UI
   const TEST_PRESETS = [
     {
       id: 'default-range',
-      name: '預設區間（數自強・英均前）',
-      desc: '國12-13 英8-10 數A13-14 自13-14',
+      name: '預設區間（全六科均標～頂標）',
+      desc: '國10-13 英8-13 數A8-12 數B5-11 自9-13 社10-13',
       state: DEFAULT_RANGE_STATE
+    },
+    {
+      id: 'stem-range',
+      name: '自然組估分區間（數自強・英均前）',
+      desc: '國12-13 英8-10 數A13-14 自13-14',
+      state: {
+        zh: { enabled: true, min: 12, max: 13 },
+        en: { enabled: true, min: 8, max: 10 },
+        ma: { enabled: true, min: 13, max: 14 },
+        mb: { enabled: false, min: 10, max: 12 },
+        sci: { enabled: true, min: 13, max: 14 },
+        soc: { enabled: false, min: 11, max: 13 }
+      }
     },
     {
       id: 'stem-math-sci',
@@ -4643,7 +4656,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     schoolDeptQueries: {},
     favoriteIds: loadFavorites(),
     mobileDockCollapsed: false,
-    theme: 'light'
+    theme: 'dark'
   };
 
   // Memoize leverage radar by serialized score state so filtering/sorting is instantaneous
@@ -4661,7 +4674,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
   }
 
   function initTheme() {
-    let saved = 'light';
+    let saved = 'dark';
     try {
       const stored = localStorage.getItem('gsat116_theme');
       if (stored === 'dark' || stored === 'light') saved = stored;
