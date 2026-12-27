@@ -1315,16 +1315,40 @@ button {
   color: var(--surface);
 }
 
-/* Tiny Results Meta Line */
+/* Tiny Results Meta Line + Status Light Legend */
 .results-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 11.5px;
   color: var(--ink-muted);
   padding: 0 3px;
   min-height: 22px;
+}
+
+.meta-right-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dot-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.dot-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
 }
 
 .meta-actions {
@@ -1375,12 +1399,16 @@ button {
 .school-card.status-MISSING { border-left-color: var(--border); opacity: 0.78; }
 
 .school-card:hover {
-  border-color: var(--border-strong);
+  border-top-color: var(--border-strong);
+  border-right-color: var(--border-strong);
+  border-bottom-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
 
 .school-card.expanded {
-  border-color: var(--border-strong);
+  border-top-color: var(--border-strong);
+  border-right-color: var(--border-strong);
+  border-bottom-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
 
@@ -5747,9 +5775,22 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       rightBtns.push(`<button type="button" class="meta-link-btn" id="clearFiltersBtn">清除篩選</button>`);
     }
 
+    const legendHtml = `
+      <span class="dot-legend" aria-label="燈號顏色說明">
+        <span class="dot-legend-item"><span class="status-dot SAFE"></span>保底</span>
+        <span class="dot-legend-item"><span class="status-dot IN_RANGE"></span>區間達標</span>
+        <span class="dot-legend-item"><span class="status-dot EDGE"></span>壓線可衝</span>
+        <span class="dot-legend-item"><span class="status-dot LOCKED"></span>未達</span>
+        <span class="dot-legend-item"><span class="status-dot MISSING"></span>未考採計科</span>
+      </span>
+    `;
+
     metaEl.innerHTML = `
-      <span class="tabular">顯示 <strong>${sortedSchools.length}</strong> / ${ALL_SCHOOLS.length} 所大學（可上 <strong>${viableSchoolTotal}</strong> 校 · 涵蓋 ${matchedDeptTotal.toLocaleString()} 系組）${expandedCount === 0 ? ' · 點擊大學展開具體科系' : ''}</span>
-      <div class="meta-actions">${rightBtns.join('')}</div>
+      <span class="tabular">顯示 <strong>${sortedSchools.length}</strong> / ${ALL_SCHOOLS.length} 所大學（可上 <strong>${viableSchoolTotal}</strong> 校 · 涵蓋 ${matchedDeptTotal.toLocaleString()} 系組）</span>
+      <div class="meta-right-group">
+        ${legendHtml}
+        ${rightBtns.length ? `<div class="meta-actions">${rightBtns.join('')}</div>` : ''}
+      </div>
     `;
 
     lastRenderedMap = new Map(sortedSchools.map((sr) => [sr.school.schoolId, sr]));
