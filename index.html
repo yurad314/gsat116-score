@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>116 學測分數查詢・兩岸落點模擬器｜台灣 66 校 × 大陸 60 所 985/211</title>
-  <meta name="description" content="以學校為核心的 116 學測分數查詢與兩岸落點模擬器，完整涵蓋台灣 66 所大學（2,035 個 116 正式簡章校系）與大陸 60 所 985/211 高校（153 個招生大類），支援估分區間、精準對齊五標滑桿與再拚 1～2 級提分建議。">
+  <title>116 學測落點</title>
+  <meta name="description" content="台灣 66 校 · 大陸 60 所 985 / 211">
   <meta name="theme-color" content="#08090B" id="metaThemeColor">
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="116落點">
+  <meta name="apple-mobile-web-app-title" content="116 落點">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="116 學測落點模擬器">
-  <meta property="og:title" content="116 學測分數查詢・兩岸落點模擬器">
-  <meta property="og:description" content="輸入學測級分，一鍵看台灣 66 校 × 大陸 60 所 985/211 能上哪些校系。">
+  <meta property="og:site_name" content="116 學測落點">
+  <meta property="og:title" content="116 學測落點">
+  <meta property="og:description" content="台灣 66 校 · 大陸 60 所 985 / 211">
   <meta property="og:url" content="https://yurad314.github.io/gsat116-score/">
-  <meta property="og:image" content="https://yurad314.github.io/gsat116-score/share-300.png">
-  <meta property="og:image:width" content="300">
-  <meta property="og:image:height" content="300">
-  <meta name="twitter:card" content="summary">
-  <meta itemprop="name" content="116 學測分數查詢・兩岸落點模擬器">
+  <meta property="og:image" content="https://yurad314.github.io/gsat116-score/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="116 學測落點">
+  <meta name="twitter:description" content="台灣 66 校 · 大陸 60 所 985 / 211">
+  <meta name="twitter:image" content="https://yurad314.github.io/gsat116-score/og-cover.png">
+  <meta itemprop="name" content="116 學測落點">
+  <meta itemprop="description" content="台灣 66 校 · 大陸 60 所 985 / 211">
   <meta itemprop="image" content="https://yurad314.github.io/gsat116-score/share-300.png">
   <style>
 :root {
@@ -4046,14 +4050,14 @@ button {
   </style>
 </head>
 <body>
-  <div style="display:none" aria-hidden="true"><img src="share-300.png" alt="116 學測落點模擬器" width="300" height="300"></div>
+  <div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true"><img src="share-300.png" alt="116 學測落點" width="300" height="300"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark tabular" aria-hidden="true">116</div>
         <div class="brand-text">
           <h1 class="brand-title">
-            <span class="brand-title-full">116 學測分數查詢・兩岸落點模擬器</span>
+            <span class="brand-title-full">116 學測落點</span>
             <span class="brand-title-short">116 學測落點</span>
           </h1>
           <p class="brand-subtitle">台灣 66 校（2,035 簡章系組）× 大陸 60 所 985/211（共 126 校 · 2,188 系組）</p>
