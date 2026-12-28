@@ -106,6 +106,11 @@
   --glow-color: rgba(94, 106, 210, 0.055);
   --dot-color: rgba(17, 17, 17, 0.06);
 
+  --tonal-expand: rgba(0, 0, 0, 0.012);
+  --tonal-drawer: rgba(0, 0, 0, 0.02);
+  --lev-wash: rgba(94, 106, 210, 0.055);
+  --lev-border: rgba(94, 106, 210, 0.16);
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.14);
@@ -118,17 +123,17 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Linear / Vercel Near-Black Surfaces */
+  /* Linear / Vercel Elevated Near-Black Surfaces */
   --bg: #08090B;
-  --surface: #0E1014;
-  --surface-subtle: #13151A;
-  --surface-elevated: #171920;
-  --surface-hover: #1C1F28;
+  --surface: #111319;
+  --surface-subtle: #161922;
+  --surface-elevated: #1C202B;
+  --surface-hover: #212634;
 
-  --border: rgba(255, 255, 255, 0.075);
-  --border-hover: rgba(255, 255, 255, 0.13);
-  --border-strong: rgba(255, 255, 255, 0.17);
-  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.19);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.055);
 
   --ink: #EDEDEF;
   --ink-secondary: #A1A1AA;
@@ -195,7 +200,12 @@
   --glow-color: rgba(94, 106, 210, 0.085);
   --dot-color: rgba(255, 255, 255, 0.045);
 
-  --shadow-sm: none;
+  --tonal-expand: rgba(255, 255, 255, 0.015);
+  --tonal-drawer: rgba(255, 255, 255, 0.025);
+  --lev-wash: rgba(110, 123, 242, 0.065);
+  --lev-border: rgba(110, 123, 242, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.36);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
@@ -249,6 +259,12 @@ body::before {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.inline-ico {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -2px;
 }
 
 button, input, select, textarea {
@@ -688,16 +704,69 @@ button {
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
-  transition: border-color 0.15s ease-out, opacity 0.15s ease-out;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, opacity 0.15s ease-out;
 }
 
 .subject-row:hover {
   border-color: var(--border-hover);
 }
 
+/* Auto-collapse unchecked (un-taken) subjects into crisp ~34px 1-line strips */
 .subject-row.disabled {
-  opacity: 0.48;
-  background: var(--bg);
+  padding: 6px 10px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  opacity: 0.72;
+  background: transparent;
+  border-color: var(--border);
+}
+
+.subject-row.disabled:hover {
+  opacity: 1;
+  background: var(--surface-subtle);
+  border-color: var(--border-hover);
+}
+
+.subject-row.disabled .dual-range,
+.subject-row.disabled .cutoff-legend,
+.subject-row.disabled .score-steppers,
+.subject-row.disabled .subj-cum-pct,
+.subject-row.disabled .level-badge,
+.subject-row.disabled .score-readout,
+.subject-row.disabled .subject-right {
+  display: none;
+}
+
+.subject-row.disabled .subject-top {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.subject-row.disabled .subject-check-label {
+  width: 100%;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.subj-untaken-pill {
+  display: none;
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 99px;
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.subject-row.disabled .subj-untaken-pill {
+  display: inline-flex;
+  align-items: center;
 }
 
 .subject-top {
@@ -1175,25 +1244,25 @@ button {
 }
 
 /* =====================================================================
-   Right Main School-First Analytical Column
+   Right Main School-First Analytical Column (De-Boxed Linear Hierarchy)
    ===================================================================== */
 .main-col {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
-/* Strip 1: School Status KPI Pills + Quick Toggles */
+/* Strip 1: Borderless Status Filter Pills + Quieter Ghost Utility Toggles */
 .status-bar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 6px 9px;
-  box-shadow: var(--inner-highlight), var(--shadow-sm);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1px 0 2px;
+  box-shadow: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -1202,14 +1271,16 @@ button {
 .quick-pills-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
 .bar-divider {
+  margin-left: auto;
   width: 1px;
-  height: 18px;
-  background: var(--border);
+  height: 16px;
+  background: var(--border-hover);
+  opacity: 0.72;
   flex-shrink: 0;
 }
 
@@ -1221,7 +1292,8 @@ button {
   padding: 0 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
+  box-shadow: var(--inner-highlight);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -1311,25 +1383,26 @@ button {
   color: var(--ink);
 }
 
+/* Quieter Hairline / Ghost Secondary Utility Toggles */
 .toggle-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 29px;
-  padding: 0 10px;
-  border-radius: 99px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: transparent;
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.12s ease-out;
   white-space: nowrap;
 }
 
 .toggle-pill:hover {
   border-color: var(--border-hover);
-  background: var(--surface-hover);
+  background: var(--surface-subtle);
   color: var(--ink);
 }
 
@@ -1351,6 +1424,28 @@ button {
 }
 
 #favFilterBtn {
+  color: var(--ink-secondary);
+  border-color: var(--border);
+}
+
+#favFilterBtn:hover {
+  color: var(--ink);
+  border-color: var(--border-hover);
+}
+
+#favFilterBtn .fav-star-ico {
+  color: var(--ink-muted);
+  transition: color 0.15s ease-out, fill 0.15s ease-out;
+}
+
+#favFilterBtn:hover .fav-star-ico,
+#favFilterBtn.has-favs .fav-star-ico,
+#favFilterBtn.active .fav-star-ico {
+  color: var(--star-active);
+  fill: color-mix(in srgb, var(--star-active) 24%, transparent);
+}
+
+#favFilterBtn.has-favs {
   color: var(--ink);
   border-color: var(--border-hover);
 }
@@ -1361,13 +1456,14 @@ button {
   color: var(--edge-ink);
 }
 
-/* Strip 2: Slim Single-Line Leverage Bar */
+/* Strip 2: Airy Tonal Indigo Leverage Strip */
 .leverage-strip {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 6px 11px;
-  box-shadow: var(--inner-highlight), var(--shadow-sm);
+  background: var(--lev-wash);
+  border: 1px solid var(--lev-border);
+  border-left: 2.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: none;
 }
 
 .leverage-bar-top {
@@ -1381,17 +1477,24 @@ button {
 .leverage-inline-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
   min-width: 0;
 }
 
 .leverage-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--accent-ink);
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
+}
+
+.lev-ico {
+  color: var(--accent);
 }
 
 .leverage-inline-chips {
@@ -1469,9 +1572,9 @@ button {
 }
 
 .radar-drawer {
-  margin-top: 8px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border);
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lev-border);
   animation: expandFade 0.16s ease-out;
 }
 
@@ -1486,7 +1589,7 @@ button {
   padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1563,13 +1666,13 @@ button {
   padding: 4px 4px;
 }
 
-/* Strip 3: Compact Filter & Search Bar */
+/* Strip 3: Restrained Borderless Filter & Search Toolbar */
 .filter-bar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 6px 9px;
-  box-shadow: var(--inner-highlight), var(--shadow-sm);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1px 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1637,7 +1740,7 @@ button {
   padding: 0 30px 0 30px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   font-size: 12.5px;
   color: var(--ink);
   outline: none;
@@ -1682,7 +1785,7 @@ button {
   padding: 0 9px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   font-size: 11.5px;
   font-weight: 500;
   color: var(--ink);
@@ -1707,7 +1810,7 @@ button {
   padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   font-size: 11.5px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -1753,7 +1856,7 @@ button {
   padding: 4px 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   color: var(--ink-secondary);
   font-size: 11.5px;
   font-weight: 500;
@@ -1772,7 +1875,7 @@ button {
   font-weight: 600;
 }
 
-/* Results Meta Line + Status Light Legend */
+/* Ultra-Clean Single-Line Results Meta Hairline Row */
 .results-meta {
   display: flex;
   align-items: center;
@@ -1781,36 +1884,14 @@ button {
   gap: 8px;
   font-size: 11.5px;
   color: var(--ink-muted);
-  padding: 2px 3px 0;
-  min-height: 22px;
+  padding: 1px 2px 5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  min-height: 24px;
 }
 
 .results-meta strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-.meta-right-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.dot-legend {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.dot-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
 }
 
 .meta-actions {
@@ -2003,10 +2084,16 @@ button {
 }
 
 .school-card.expanded {
+  grid-column: 1 / -1;
   border-top-color: var(--border-strong);
   border-right-color: var(--border-strong);
   border-bottom-color: var(--border-strong);
   background: var(--surface);
+  box-shadow: var(--inner-highlight), var(--shadow-md);
+}
+
+.school-card.expanded .school-card-head {
+  padding: 13px 16px 12px;
 }
 
 .school-card-head {
@@ -2192,12 +2279,12 @@ button {
 }
 
 /* =====================================================================
-   Expanded School Card — Calm Hairline Structure
+   Expanded School Card — Full-Width Tonal Layering & Calm Hairlines
    ===================================================================== */
 .school-expand {
-  border-top: 1px solid var(--border);
-  padding: 10px 13px 11px;
-  background: var(--surface);
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  padding: 12px 16px 14px;
+  background: var(--tonal-expand);
   animation: expandFade 0.16s ease-out;
 }
 
@@ -2207,35 +2294,77 @@ button {
 }
 
 .school-meta-strip {
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+
+.school-meta-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.school-meta-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .school-meta-line {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-secondary);
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .school-meta-stars {
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 11.5px;
   white-space: normal;
   word-break: break-word;
 }
 
-.school-meta-stars .star-amber { color: var(--edge); letter-spacing: -0.5px; }
-.school-meta-stars .star-emerald { color: var(--pass); letter-spacing: -0.5px; }
-.school-meta-stars .star-rose { color: var(--locked); letter-spacing: -0.5px; }
+/* Consistent Semantic Star Coloring (School Meta + Dept Drawers) */
+.star-amber { color: var(--edge); letter-spacing: -0.5px; }
+.star-emerald { color: var(--pass); letter-spacing: -0.5px; }
+.star-rose { color: var(--locked); letter-spacing: -0.5px; }
 .comp-intensity-tag { color: var(--ink-muted); font-size: 10.5px; }
 
-.school-meta-legend {
-  font-size: 10.5px;
+.meta-info-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  padding: 0;
+  vertical-align: -2px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--ink-muted);
-  line-height: 1.4;
+  transition: color 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out;
+}
+
+.meta-info-pill:hover,
+.meta-info-pill.is-open {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.school-meta-tip {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--tonal-drawer);
 }
 
 .school-trap-line {
@@ -2249,18 +2378,19 @@ button {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  margin-top: 3px;
+  flex-shrink: 0;
+  margin-top: 0;
 }
 
 .school-ext-link {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  height: 24px;
-  padding: 0 8px;
+  height: 25px;
+  padding: 0 9px;
   border-radius: 6px;
-  border: 1px solid var(--border-hover);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  background: transparent;
   color: var(--ink-secondary);
   font-size: 11px;
   font-weight: 500;
@@ -2281,12 +2411,13 @@ button {
 }
 
 .school-inline-search {
-  padding: 8px 0 7px;
-  border-bottom: 1px solid var(--border);
+  padding: 9px 0 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
 }
 
 .school-dept-filter-input {
   width: 100%;
+  max-width: 440px;
   height: 30px;
   padding: 0 10px;
   border-radius: 7px;
@@ -2319,12 +2450,12 @@ button {
   font-size: 10.5px;
   font-weight: 500;
   color: var(--ink-muted);
-  padding: 8px 4px 4px;
-  border-bottom: 1px dashed var(--border);
+  padding: 8px 6px 4px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
 }
 
 .dept-item {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
 }
 
 .dept-item:last-child {
@@ -2335,8 +2466,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 5px;
+  gap: 12px;
+  padding: 8px 8px;
   cursor: pointer;
   border-radius: 7px;
   transition: background-color 0.12s ease-out;
@@ -2344,7 +2475,7 @@ button {
 }
 
 .dept-row:hover {
-  background: var(--surface-subtle);
+  background: var(--tonal-drawer);
 }
 
 .dept-row.is-nonviable .dept-name {
@@ -2455,7 +2586,7 @@ button {
 .dept-row-right {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -2504,11 +2635,13 @@ button {
   color: var(--ink);
 }
 
-/* Department Inline Sub-Drawer with Labeled Gate Groups */
+/* Department Inline Sub-Drawer — Soft Tonal Layering Surface */
 .dept-drawer {
+  background: var(--tonal-drawer);
   border-left: 2px solid var(--border-hover);
-  padding: 6px 0 9px 12px;
-  margin: 1px 0 8px 8px;
+  border-radius: 0 8px 8px 0;
+  padding: 9px 13px 10px;
+  margin: 2px 4px 9px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2814,6 +2947,17 @@ button {
   color: var(--ink);
 }
 
+.modal-title-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-title-ico .fav-star-ico {
+  color: var(--star-active);
+  fill: color-mix(in srgb, var(--star-active) 22%, transparent);
+}
+
 .modal-subtitle {
   margin: 2px 0 0;
   font-size: 12px;
@@ -2966,6 +3110,24 @@ button {
   font-size: 11.5px;
   font-weight: 600;
   color: var(--edge-ink);
+}
+
+.poster-box-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.poster-fav-box .fav-star-ico {
+  color: var(--star-active);
+  fill: color-mix(in srgb, var(--star-active) 22%, transparent);
+}
+
+.poster-lev-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
 }
 
 .poster-fav-chips {
@@ -3434,7 +3596,7 @@ button {
   left: 50%;
   transform: translateX(-50%) translateY(14px);
   z-index: 200;
-  background: #171920;
+  background: #1C202B;
   color: #EDEDEF;
   border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 8px 15px;
@@ -3526,6 +3688,7 @@ button {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
+    align-items: start;
   }
 }
 
@@ -3611,6 +3774,16 @@ button {
 
   .subject-row {
     padding: 7px 9px 7px;
+  }
+
+  .subject-row.disabled {
+    padding: 4px 10px;
+    min-height: 36px;
+  }
+
+  .subject-row.disabled .subject-top,
+  .subject-row.disabled .subject-check-label {
+    min-height: 26px;
   }
 
   .subject-top {
@@ -3704,12 +3877,30 @@ button {
     height: 18px;
   }
 
-  /* Status & Filter touch targets */
-  .stat-pill,
-  .toggle-pill {
-    height: 34px;
-    padding: 0 11px;
+  /* Status & Filter touch targets (compact de-boxed mobile middle band) */
+  .main-col {
+    gap: 8px;
+  }
+
+  .status-bar {
+    gap: 6px;
+    padding: 0;
+  }
+
+  .stat-pill {
+    height: 32px;
+    padding: 0 9px;
     font-size: 12px;
+  }
+
+  .toggle-pill {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .leverage-strip {
+    padding: 5px 9px;
   }
 
   .seg-btn {
@@ -3762,14 +3953,39 @@ button {
   }
 
   .lev-chip {
-    height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
+    height: 27px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  #schoolsGrid {
+    padding-bottom: 64px;
+  }
+
+  .disclaimer-footer {
+    padding-bottom: 72px;
   }
 
   .schools-grid.flat-grid,
   .schools-group-grid {
     grid-template-columns: 1fr;
+  }
+
+  .school-card.expanded .school-card-head {
+    padding: 11px 12px;
+  }
+
+  .school-card.expanded .school-expand {
+    padding: 10px 12px 11px;
+  }
+
+  .school-meta-head {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .school-dept-filter-input {
+    max-width: none;
   }
 
   .schools-band-toggle {
@@ -3809,6 +4025,11 @@ button {
 
   .dept-row {
     padding: 9px 4px;
+  }
+
+  .dept-drawer {
+    padding: 8px 10px;
+    margin: 2px 0 8px 6px;
   }
 
   .btn-star {
@@ -4000,6 +4221,9 @@ button {
   .subject-row {
     padding: 7px 8px 7px;
   }
+  .subject-row.disabled {
+    padding: 4px 9px;
+  }
   .subject-check-label {
     gap: 5px;
     font-size: 12.5px;
@@ -4173,7 +4397,8 @@ button {
 
         <div class="quick-pills-group">
           <button type="button" class="toggle-pill toggle-fav" id="favFilterBtn" title="開啟志願夾清單">
-            <span>★ 志願夾 (<span id="favCountNum" class="tabular">0</span>)</span>
+            <svg class="inline-ico fav-star-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>志願夾 (<span id="favCountNum" class="tabular">0</span>)</span>
           </button>
           <button type="button" class="toggle-pill toggle-change" id="changes116FilterBtn" aria-pressed="false" title="只顯示 116 正式簡章有檢定／倍率／分組改制的校系">
             <span>116改制系</span>
@@ -4188,7 +4413,7 @@ button {
       <section class="leverage-strip" id="leverageStrip" aria-label="再拚 1～2 級多上">
         <div class="leverage-bar-top">
           <div class="leverage-inline-wrap">
-            <span class="leverage-label">🚀 再拚 1～2 級多上：</span>
+            <span class="leverage-label"><svg class="inline-ico lev-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>再拚 1～2 級多上：</span></span>
             <div class="leverage-inline-chips" id="leverageInlineChips"></div>
           </div>
           <button type="button" class="lev-expand-btn" id="toggleLeverageDrawerBtn" aria-expanded="false">展開詳情 ▾</button>
@@ -4292,7 +4517,7 @@ button {
     <div class="modal-dialog fav-dialog">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="favoritesModalTitle">★ 我的志願夾</h2>
+          <h2 class="modal-title modal-title-ico" id="favoritesModalTitle"><svg class="inline-ico fav-star-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>我的志願夾</span></h2>
           <p class="modal-subtitle">依目前級分即時排序，點擊科系可直接跳轉展開詳情</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="關閉">×</button>
@@ -7490,6 +7715,13 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     }
   }
 
+  const TREND_UP_SVG_13 =
+    '<svg class="inline-ico lev-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
+  const STAR_SVG_13 =
+    '<svg class="inline-ico fav-star-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  const INFO_SVG_12 =
+    '<svg class="inline-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+
   function renderStars(count) {
     const n = Math.max(0, Math.min(5, Number(count) || 0));
     return '★'.repeat(n) + '☆'.repeat(5 - n);
@@ -7600,6 +7832,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
                 </span>
                 <span class="subj-cum-pct tabular" data-cum-pct="${s.key}">全區間</span>
               </span>
+              <span class="subj-untaken-pill" aria-hidden="true">未報考</span>
             </label>
             <div class="subject-right">
               <span class="level-badge" data-level-badge="${s.key}"></span>
@@ -8089,6 +8322,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
 
     const favBtn = document.getElementById('favFilterBtn');
     favBtn.classList.toggle('active', state.onlyFav);
+    favBtn.classList.toggle('has-favs', state.favoriteIds.size > 0);
     const chgBtn = document.getElementById('changes116FilterBtn');
     chgBtn.classList.toggle('active', state.onlyChanges116);
     chgBtn.setAttribute('aria-pressed', String(state.onlyChanges116));
@@ -8174,6 +8408,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     document.getElementById('kpiDreamNum').textContent = String(dreamSchools);
     document.getElementById('kpiLockedNum').textContent = String(lockedSchools);
     document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
+    const favBtnEl = document.getElementById('favFilterBtn');
+    if (favBtnEl) favBtnEl.classList.toggle('has-favs', state.favoriteIds.size > 0);
 
     // Update mobile sticky bottom mini-bar live counts
     const mrbEl = document.getElementById('mobileResultCounts');
@@ -8390,12 +8626,12 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       `);
     }
 
-    // Section 2: Rating & Concise Intro with helpful tooltips
+    // Section 2: Rating & Concise Intro with consistent star coloring
+    const compCls = getCompStarClass(competitionScore);
     const compLabel = getCompIntensityLabel(competitionScore);
     const metaItems = [
-      `<span title="科系綜合評分（滿分 100，綜合師資、資源與出路）">評分 ${program.strengthScore || school.schoolScore}/100</span>`,
-      `<span title="${isTW ? '研究所推甄與考研升學優勢（滿分 5 星）' : '大陸大學免試推薦攻讀碩士（保研）優勢（滿分 5 星）'}">${isTW ? '考研/推甄' : '保研(免試升碩)'} ${renderStars(gradPower)}</span>`,
-      `<span title="校內同儕競爭與課業強度（星數越高越激烈）">校內競爭 ${renderStars(competitionScore)}（${compLabel}）</span>`
+      `<span title="${isTW ? '研究所推甄與考研升學優勢（滿分 5 星）' : '大陸大學免試推薦攻讀碩士（保研）優勢（滿分 5 星）'}">${isTW ? '考研/推甄' : '保研(免試升碩)'} <span class="star-amber">${renderStars(gradPower)}</span></span>`,
+      `<span title="校內同儕競爭與課業強度（星數越高越激烈）">校內競爭 <span class="${compCls}">${renderStars(competitionScore)}</span><span class="comp-intensity-tag">（${compLabel}）</span></span>`
     ];
     if (isTW && program.quota) metaItems.push(`<span>名額 ${program.quota}</span>`);
     if (program.engListening) metaItems.push(`<span>英聽 ${escapeHtml(program.engListening)}</span>`);
@@ -8611,9 +8847,9 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       ? `<span title="研究所推甄與考研升學力（滿分 5 星）">推甄 <span class="star-amber">${renderStars(school.gradPower)}</span></span> · <span title="校內同儕競爭強度（星數越高越激烈）">校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span><span class="comp-intensity-tag">（${compLabel}）</span></span>`
       : `<span title="大陸大學免試推薦攻讀碩士（保研）優勢（滿分 5 星）">保研(免試升碩) <span class="star-amber">${renderStars(school.gradPower)}</span></span> · <span title="校內同儕競爭強度（星數越高越激烈）">校內競爭 <span class="${compCls}">${renderStars(school.competitionScore)}</span><span class="comp-intensity-tag">（${compLabel}）</span></span>${school.quota ? ` · 名額 ${escapeHtml(school.quota)}` : ''}${school.interviewNote ? ` · ${escapeHtml(school.interviewNote)}` : ''}`;
 
-    const legendText = isTW
-      ? '指標說明：校評／系評滿分 100 · 推甄＝研究所升學力 · 校內競爭星數越高越激烈'
-      : '指標說明：學科評估 A+/A/B+＝教育部強勢度 · 保研率＝免試讀研比例 · 校內競爭星數越高越激烈';
+    const legendTitle = isTW
+      ? '校評／系評滿分 100 · 推甄／保研＝研究所升學力 · 校內競爭星數越高競爭越激烈'
+      : '校評／系評滿分 100 · 學科評估 A+/A/B+＝教育部強勢度 · 保研＝免試讀研比例 · 校內競爭星數越高競爭越激烈';
 
     const trapLine = school.schoolTrap
       ? `<div class="school-trap-line">提醒：${escapeHtml(school.schoolTrap)}</div>`
@@ -8654,12 +8890,17 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     return `
       <div class="school-expand">
         <div class="school-meta-strip">
-          <div class="school-meta-line">
-            ${escapeHtml(cleanSummary)}<span class="school-meta-stars">${cleanSummary ? ' · ' : ''}${metaExtras}</span>
+          <div class="school-meta-head">
+            <div class="school-meta-main">
+              <div class="school-meta-line">
+                ${escapeHtml(cleanSummary)}<span class="school-meta-stars">${cleanSummary ? ' · ' : ''}${metaExtras}</span>
+                <button type="button" class="meta-info-pill" data-meta-info-toggle="${escapeHtml(school.schoolId)}" title="${escapeHtml(legendTitle)}" aria-label="指標說明" aria-expanded="false">${INFO_SVG_12}</button>
+              </div>
+              <div class="school-meta-tip" data-meta-info-tip="${escapeHtml(school.schoolId)}" hidden>${escapeHtml(legendTitle)}</div>
+            </div>
+            ${linksRow}
           </div>
-          <div class="school-meta-legend">${legendText}</div>
           ${trapLine}
-          ${linksRow}
         </div>
         ${inlineSearchHtml}
         <div class="dept-list" data-school-dept-list="${escapeHtml(school.schoolId)}">
@@ -8762,7 +9003,6 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
     const viableSchoolTotal = sortedSchools.filter((s) => s.viableCount > 0).length;
     const dreamSchoolTotal = sortedSchools.filter((s) => s.bestStatus === 'DREAM').length;
     const expandedCount = state.expandedSchoolIds.size;
-    const isSingle = state.inputMode === 'single';
 
     const rightBtns = [];
     if (expandedCount > 0) {
@@ -8772,25 +9012,11 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       rightBtns.push(`<button type="button" class="meta-link-btn" id="clearFiltersBtn">清除篩選</button>`);
     }
 
-    const legendHtml = `
-      <span class="dot-legend" aria-label="燈號顏色說明">
-        <span class="dot-legend-item"><span class="status-dot SAFE"></span>保底</span>
-        ${isSingle ? '' : '<span class="dot-legend-item"><span class="status-dot IN_RANGE"></span>區間</span>'}
-        <span class="dot-legend-item"><span class="status-dot EDGE"></span>壓線</span>
-        <span class="dot-legend-item"><span class="status-dot DREAM"></span>夢幻（差1~2級）</span>
-        <span class="dot-legend-item"><span class="status-dot LOCKED"></span>未達</span>
-        <span class="dot-legend-item"><span class="status-dot MISSING"></span>未考</span>
-      </span>
-    `;
-
     const dreamSummaryPart = dreamSchoolTotal > 0 ? ` · 夢幻 <strong>${dreamSchoolTotal}</strong> 校` : '';
 
     metaEl.innerHTML = `
       <span class="tabular">顯示 <strong>${sortedSchools.length}</strong> / ${ALL_SCHOOLS.length} 校（可上 <strong>${viableSchoolTotal}</strong> 校${dreamSummaryPart} · ${matchedDeptTotal.toLocaleString()} 系組）</span>
-      <div class="meta-right-group">
-        ${legendHtml}
-        ${rightBtns.length ? `<div class="meta-actions">${rightBtns.join('')}</div>` : ''}
-      </div>
+      ${rightBtns.length ? `<div class="meta-actions">${rightBtns.join('')}</div>` : ''}
     `;
   }
 
@@ -9020,7 +9246,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       return (a.school.crossRank || 999) - (b.school.crossRank || 999);
     });
 
-    titleEl.textContent = `★ 我的志願夾 (${favItems.length})`;
+    titleEl.innerHTML = `${STAR_SVG_13}<span>我的志願夾 (${favItems.length})</span>`;
     clearBtn.hidden = favItems.length === 0;
     toggleBtn.hidden = favItems.length === 0 && !state.onlyFav;
     toggleBtn.textContent = state.onlyFav ? '取消只看志願（顯示全部）' : '在主畫面只看志願學校';
@@ -9262,7 +9488,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       dreamSchools.length > 0
         ? `
           <div class="poster-dream-box">
-            <h4>🟣 夢幻衝刺（差 1～2 級 · 共 ${dreamSchools.length} 校）</h4>
+            <h4 class="poster-box-heading"><span class="status-dot DREAM" aria-hidden="true"></span><span>夢幻衝刺（差 1～2 級 · 共 ${dreamSchools.length} 校）</span></h4>
             <div class="poster-fav-chips">
               ${dreamSchools
                 .slice(0, 6)
@@ -9292,7 +9518,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       favItems.length > 0
         ? `
           <div class="poster-fav-box">
-            <h4>★ 我的收藏志願清單（${favItems.length}）</h4>
+            <h4 class="poster-box-heading">${STAR_SVG_13}<span>我的收藏志願清單（${favItems.length}）</span></h4>
             <div class="poster-fav-chips">
               ${favItems
                 .slice(0, 8)
@@ -9314,7 +9540,7 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
       levHtml = '<strong>提示：</strong>請先勾選已考科目以產生提分建議。';
     } else if (topLev) {
       const sampleStr = topLev.upgradedSchools.slice(0, 4).map(shortSchoolName).join('、');
-      levHtml = `<strong>🚀 再拚 1～2 級多上（#1 推薦）：</strong>衝刺 <strong>${escapeHtml(topLev.subjectName)} +${topLev.delta} 級分（${topLev.fromLabel} → ${topLev.toLabel}${topLev.crossedLevel ? `，${escapeHtml(topLev.crossedLevel)}` : ''}）</strong>，多解鎖 <strong>${topLev.newSchoolsUnlocked} 校 · ${topLev.newProgramsUnlocked} 系</strong>${sampleStr ? `（含 ${escapeHtml(sampleStr)} 等）` : ''}。`;
+      levHtml = `<strong class="poster-lev-title">${TREND_UP_SVG_13}<span>再拚 1～2 級多上（#1 推薦）：</span></strong>衝刺 <strong>${escapeHtml(topLev.subjectName)} +${topLev.delta} 級分（${topLev.fromLabel} → ${topLev.toLabel}${topLev.crossedLevel ? `，${escapeHtml(topLev.crossedLevel)}` : ''}）</strong>，多解鎖 <strong>${topLev.newSchoolsUnlocked} 校 · ${topLev.newProgramsUnlocked} 系</strong>${sampleStr ? `（含 ${escapeHtml(sampleStr)} 等）` : ''}。`;
     }
 
     const diffSummary = EV.formatDiffShiftsSummary(state.diffShifts);
@@ -9553,6 +9779,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         }
         saveFavorites(state.favoriteIds);
         document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
+        const favBtnEl = document.getElementById('favFilterBtn');
+        if (favBtnEl) favBtnEl.classList.toggle('has-favs', state.favoriteIds.size > 0);
         renderFavoritesModalContent();
         if (state.onlyFav || state.favoriteIds.size === 0) {
           renderAnalytics();
@@ -9654,6 +9882,21 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         return;
       }
 
+      // 0a. Compact inline metric legend info pill toggle (click/tap friendly)
+      const infoToggleBtn = e.target.closest('[data-meta-info-toggle]');
+      if (infoToggleBtn) {
+        e.stopPropagation();
+        const schoolId = infoToggleBtn.dataset.metaInfoToggle;
+        const tipEl = schoolsGrid.querySelector(`[data-meta-info-tip="${schoolId}"]`);
+        if (tipEl) {
+          const nextHidden = !tipEl.hidden;
+          tipEl.hidden = nextHidden;
+          infoToggleBtn.setAttribute('aria-expanded', String(!nextHidden));
+          infoToggleBtn.classList.toggle('is-open', !nextHidden);
+        }
+        return;
+      }
+
       // 0b. Collapsible Color Band accordion toggle (DREAM / LOCKED)
       const bandBtn = e.target.closest('[data-toggle-band]');
       if (bandBtn) {
@@ -9688,6 +9931,8 @@ window.__GSAT_DATA__ = {"fiveStandardsYear":"115","fiveStandardsNote":"116 學�
         }
         saveFavorites(state.favoriteIds);
         document.getElementById('favCountNum').textContent = String(state.favoriteIds.size);
+        const favBtnEl = document.getElementById('favFilterBtn');
+        if (favBtnEl) favBtnEl.classList.toggle('has-favs', state.favoriteIds.size > 0);
         if (state.onlyFav || state.favoriteIds.size === 0) {
           renderAnalytics();
         } else {
